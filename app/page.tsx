@@ -174,6 +174,6 @@ export default function Home() {
         </div>
       </div></section>
     </main>
-    <footer><div className="wrap footer-inner"><a className="brand" href="#top" aria-label="Back to top"><img src="/assets/SGS-logo.svg" alt="Shisanya Global Solutions Limited" width="557" height="112"/></a><p>© 2026 Shisanya Global Solutions Limited</p><a href="/assets/SGS-Logo-Kit.zip" download>Download logo kit</a></div></footer>
+    <footer><div className="wrap footer-inner"><a className="brand" href="#top" aria-label="Back to top"><img src="/assets/SGS-logo.svg" alt="Shisanya Global Solutions Limited" width="557" height="112"/></a><p>© 2026 Shisanya Global Solutions Limited</p></div></footer>
   </>;
 }
