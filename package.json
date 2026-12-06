@@ -9,11 +9,13 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "better-auth": "^1.7.29",
     "drizzle-orm": "^0.45.4",
     "next": "16.2.4",
     "pg": "^8.23.1",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
