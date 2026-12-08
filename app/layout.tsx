@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Euralia Shisanya · Shisanya Global Solutions Limited",
-  description: "Meet Euralia Shisanya and her Nairobi-based advisory practice. Explore practical support for business strategy, operations, growth and transformation.",
-  icons: { icon: "/assets/SGS-symbol.svg" }
+  title: "Shisanya Global Solutions Limited · Integrated Enterprise Development & Advisory",
+  description:
+    "Shisanya Global Solutions Limited (SGS) delivers integrated enterprise development, strategic advisory, venture studio blueprints and commercial infrastructure across Kenya, Africa and global markets.",
+  icons: { icon: "/assets/SGS-symbol.svg" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-KE"><body>{children}</body></html>;
+  return (
+    <html lang="en-KE">
+      <body>{children}</body>
+    </html>
+  );
 }
