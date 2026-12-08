@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Shisanya Global Solutions Limited · Integrated Enterprise Development & Advisory",
   description:
-    "Shisanya Global Solutions Limited (SGS) delivers integrated enterprise development, strategic advisory, venture studio blueprints and commercial infrastructure across Kenya, Africa and global markets.",
+    "Shisanya Global Solutions Limited (SGS) delivers integrated enterprise development, strategic advisory, venture studio blueprints and commercial architecture across Kenya, Africa and global markets.",
   icons: { icon: "/assets/SGS-symbol.svg" },
 };
 
