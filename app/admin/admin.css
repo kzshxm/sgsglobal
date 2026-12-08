@@ -35,6 +35,11 @@
 .admin-button-secondary:hover{background:#f5efe0;border-color:var(--brass)}
 .admin-link{color:var(--brass);font-weight:600;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
 .admin-feedback{font-size:.88rem;font-weight:600;color:#23613c;padding:6px 10px;border-radius:999px;background:#e4f5ea}
+.admin-email-test{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.admin-email-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:#fff}
+.admin-email-banner.is-active{border-color:#b7dec7;background:#f2faf5}
+.admin-email-banner p{margin:2px 0 0;font-size:.88rem;color:var(--body)}
+.admin-email-banner code{font-size:.84em;padding:1px 5px;border-radius:5px;background:#e3c78c33;color:var(--ink)}
 .admin-empty{padding:24px;border:1px dashed var(--line);border-radius:16px;background:#fff;color:var(--body);margin:0}
 
 .admin-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
