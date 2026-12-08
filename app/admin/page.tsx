@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { and, count, desc, eq, ilike, or, type SQL } from "drizzle-orm";
 import { db } from "../../lib/db";
@@ -62,10 +63,10 @@ export default async function AdminPage({
   return (
     <>
       <header className="admin-bar">
-        <a href="/" className="admin-brand" aria-label="Shisanya Global Solutions home">
+        <Link href="/" className="admin-brand" aria-label="Shisanya Global Solutions home">
           <img src="/assets/SGS-symbol.svg" alt="" width={32} height={32} />
           <span>SGS Admin</span>
-        </a>
+        </Link>
         <div className="admin-bar-user">
           <span className="admin-bar-email">{state.email}</span>
           <SignOutButton />

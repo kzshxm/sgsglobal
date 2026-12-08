@@ -1,0 +1,535 @@
+"use client";
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
+import { corporateIdentity, divisions, sharedInfrastructure } from "../lib/ecosystem";
+import { focusOptions, services } from "../lib/services";
+import { AdvisoryFinder } from "./advisory-finder";
+import { Icon } from "./icons";
+
+const approach = [
+  [
+    "Understand the business",
+    "We start with your objectives, listen to the people doing the work and examine what happens in practice.",
+  ],
+  [
+    "Agree on the priorities",
+    "We weigh the options against your resources, agree what to tackle first and define what success should look like.",
+  ],
+  [
+    "Deliver and review",
+    "We help assign owners, coordinate implementation and review the results with you as the work progresses.",
+  ],
+] as const;
+
+const defaultFocus = focusOptions[focusOptions.length - 1];
+
+function EnquiryQuerySync({
+  onPrefill,
+}: {
+  onPrefill: (focusValue: string | null, conceptValue: string | null) => void;
+}) {
+  const searchParams = useSearchParams();
+  const focusParam = searchParams.get("focus");
+  const conceptParam = searchParams.get("concept");
+
+  useEffect(() => {
+    if (!focusParam && !conceptParam) return;
+    onPrefill(focusParam, conceptParam);
+  }, [focusParam, conceptParam, onPrefill]);
+
+  return null;
+}
+
+export function HomePageClient() {
+  const [activeService, setActiveService] = useState<number | null>(0);
+  const [focus, setFocus] = useState(defaultFocus);
+  const [message, setMessage] = useState("");
+  const [selectedConcept, setSelectedConcept] = useState<string | null>(null);
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [notice, setNotice] = useState("");
+  const requestId = useRef("");
+  const enquiryHeading = useRef<HTMLHeadingElement>(null);
+
+  const handlePrefill = useRef((focusParam: string | null, conceptParam: string | null) => {
+    if (focusParam && focusOptions.includes(focusParam)) {
+      setFocus(focusParam);
+    }
+    if (conceptParam) {
+      const cleaned = conceptParam.trim().slice(0, 140);
+      setSelectedConcept(cleaned);
+      setMessage((prev) =>
+        prev.trim()
+          ? prev
+          : `I would like to enquire about "${cleaned}" and understand the next steps, scope and documentation available.`,
+      );
+    }
+    setStatus((prev) => (prev === "done" ? "idle" : prev));
+    if (typeof window !== "undefined" && window.location.hash === "#enquiry") {
+      requestAnimationFrame(() => {
+        document.getElementById("enquiry")?.scrollIntoView({ behavior: "smooth" });
+        enquiryHeading.current?.focus({ preventScroll: true });
+      });
+    }
+  }).current;
+
+  function focusEnquiry(nextFocus: string, serviceIndex?: number) {
+    if (typeof serviceIndex === "number") {
+      setActiveService(serviceIndex);
+    }
+    if (focusOptions.includes(nextFocus)) {
+      setFocus(nextFocus);
+    }
+    if (status === "done") setStatus("idle");
+    requestAnimationFrame(() => {
+      window.location.hash = "enquiry";
+      document.getElementById("enquiry")?.scrollIntoView({ behavior: "smooth" });
+      enquiryHeading.current?.focus({ preventScroll: true });
+    });
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    requestId.current ||= crypto.randomUUID();
+    setStatus("sending");
+    setNotice("");
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...Object.fromEntries(data),
+          consent: data.get("consent") === "on",
+          id: requestId.current,
+        }),
+      });
+      const result = (await response.json()) as { received?: boolean; error?: string };
+      if (!response.ok || !result.received) {
+        throw new Error(result.error || "Your enquiry could not be saved. Please try again.");
+      }
+      setStatus("done");
+      form.reset();
+      setFocus(defaultFocus);
+      setMessage("");
+      setSelectedConcept(null);
+      requestId.current = "";
+    } catch (error) {
+      setNotice(
+        error instanceof Error && !/fetch|json|token/i.test(error.message)
+          ? error.message
+          : "The connection was interrupted. Your form is still here. Please try again.",
+      );
+      setStatus("error");
+    }
+  }
+
+  return (
+    <main id="main">
+      <Suspense fallback={null}>
+        <EnquiryQuerySync onPrefill={handlePrefill} />
+      </Suspense>
+
+      <section className="hero" id="top" aria-labelledby="headline">
+        <div className="hero-light" aria-hidden="true" />
+        <div className="wrap hero-grid">
+          <div className="hero-intro">
+            <div className="hero-kicker">
+              <span /> {corporateIdentity.scope}
+            </div>
+            <h1 id="headline">
+              Your Vision. Our Infrastructure.
+              <br />
+              <em>Global Possibilities.</em>
+            </h1>
+            <p className="hero-subtitle">{corporateIdentity.positioning}</p>
+            <p className="hero-copy">
+              Headquartered in Nairobi, {corporateIdentity.legalName} provides an integrated
+              commercial ecosystem through which entrepreneurs, investors and organisations
+              conceptualize, establish, operate and scale viable enterprises.
+            </p>
+            <div className="hero-actions">
+              <AdvisoryFinder onSelectFocus={focusEnquiry} />
+              <Link className="btn ghost" href="/venture-studio">
+                Explore Venture Studio
+              </Link>
+            </div>
+          </div>
+
+          <div className="portrait-stage">
+            <div className="orbits" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
+            <figure
+              className="portrait-glass"
+              onPointerMove={(e) => {
+                if (e.pointerType !== "mouse") return;
+                const box = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty(
+                  "--shine",
+                  (((e.clientX - box.left) / box.width) * 100).toFixed(1) + "%",
+                );
+              }}
+              onPointerLeave={(e) => e.currentTarget.style.removeProperty("--shine")}
+            >
+              <img
+                src="/assets/euralia-shisanya.webp"
+                alt="Euralia Shisanya, founder of Shisanya Global Solutions Limited"
+                width={958}
+                height={962}
+                fetchPriority="high"
+              />
+              <figcaption>
+                <div>
+                  <span>Euralia Shisanya</span>
+                  <small>Founder &amp; Managing Director</small>
+                </div>
+                <img
+                  aria-hidden="true"
+                  src="/assets/SGS-symbol.svg"
+                  alt=""
+                  width={44}
+                  height={39}
+                />
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <nav className="wrap cap-strip" aria-label="Explore SGS flagship pillars">
+          <a href="#services" onClick={() => setActiveService(0)}>
+            <span className="dock-icon">
+              <Icon name="Strategy" />
+            </span>
+            <span>SGS Advisory</span>
+          </a>
+          <Link href="/venture-studio">
+            <span className="dock-icon">
+              <Icon name="studio" />
+            </span>
+            <span>Venture Studio</span>
+          </Link>
+          <Link href="/exchange">
+            <span className="dock-icon">
+              <Icon name="exchange" />
+            </span>
+            <span>Opportunity Exchange</span>
+          </Link>
+          <a href="#ecosystem">
+            <span className="dock-icon">
+              <Icon name="Operations" />
+            </span>
+            <span>Operations &amp; Digital</span>
+          </a>
+        </nav>
+      </section>
+
+      <section className="ecosystem-band" id="ecosystem" aria-labelledby="ecosystem-heading">
+        <div className="wrap section">
+          <div className="ecosystem-head">
+            <div>
+              <p className="eyebrow">
+                <i /> Corporate ecosystem
+              </p>
+              <h2 id="ecosystem-heading">
+                Seven divisions. <em>One infrastructure.</em>
+              </h2>
+            </div>
+            <p className="ecosystem-lead">
+              {corporateIdentity.overview} Rather than disconnected services, SGS unites advisory,
+              operations, technology, venture creation and cross-border commerce across the entire
+              enterprise lifecycle.
+            </p>
+          </div>
+
+          <div className="purpose-grid" aria-label="Mission and vision">
+            <article className="purpose-card">
+              <p className="eyebrow">
+                <i /> Mission
+              </p>
+              <p>{corporateIdentity.mission}</p>
+            </article>
+            <article className="purpose-card">
+              <p className="eyebrow">
+                <i /> Vision
+              </p>
+              <p>{corporateIdentity.vision}</p>
+            </article>
+          </div>
+
+          <div className="division-grid">
+            {divisions.map((division) => (
+              <article
+                key={division.number}
+                className={division.featured ? "division-card is-featured" : "division-card"}
+              >
+                <div className="division-top">
+                  <span className="division-num">{division.number}</span>
+                  <span className="division-role">{division.role}</span>
+                </div>
+                <h3>{division.name}</h3>
+                <p>{division.summary}</p>
+                <div className="division-action">
+                  <Link href={division.href} className="text-link">
+                    {division.cta}
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="infra-strip" aria-label="SGS Shared Corporate Infrastructure">
+            <div className="infra-label">
+              <Icon name="shield" />
+              <span>SGS Shared Corporate Infrastructure</span>
+            </div>
+            <ul className="infra-list">
+              {sharedInfrastructure.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section service-layout" id="services" aria-labelledby="services-heading">
+        <div className="section-intro">
+          <p className="eyebrow">
+            <i /> Advisory services
+          </p>
+          <h2 id="services-heading">
+            Where we can <em>help.</em>
+          </h2>
+          <p>
+            From an early business idea to an established operation, the right starting point
+            depends on the decision in front of you.
+          </p>
+        </div>
+
+        <div className="service-list">
+          {services.map((s, i) => (
+            <article key={s.title} className={activeService === i ? "service is-open" : "service"}>
+              <h3>
+                <button
+                  type="button"
+                  aria-expanded={activeService === i}
+                  aria-controls={`detail-${i}`}
+                  onClick={() => setActiveService(activeService === i ? null : i)}
+                >
+                  {s.heading}
+                  <span aria-hidden="true">{activeService === i ? "−" : "+"}</span>
+                </button>
+              </h3>
+              <div id={`detail-${i}`} hidden={activeService !== i} className="service-detail">
+                <p className="summary">{s.summary}</p>
+                <p>{s.detail}</p>
+                <p className="outcome">
+                  <strong>What you can take forward</strong>
+                  {s.output}
+                </p>
+                <a
+                  className="text-link"
+                  href="#enquiry"
+                  onClick={() => {
+                    setFocus(s.title);
+                    if (status === "done") setStatus("idle");
+                  }}
+                >
+                  Discuss {s.title.toLowerCase()}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="approach" className="approach">
+        <div className="wrap section">
+          <p className="eyebrow">
+            <i /> Our approach
+          </p>
+          <div className="approach-lead">
+            <h2>
+              Diagnosis comes <em>first.</em>
+            </h2>
+            <p>
+              Before recommending a service, we work with you to understand the situation, the
+              constraints and the change that would matter most.
+            </p>
+          </div>
+          <div className="step-grid">
+            {approach.map(([title, description]) => (
+              <article key={title}>
+                <div className="step-rule" />
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="founder" className="wrap section founder-layout">
+        <figure className="nairobi-card">
+          <img
+            src="/assets/nairobi.webp"
+            width={1536}
+            height={1024}
+            loading="lazy"
+            alt="Monochrome architectural illustration of Nairobi’s central business district"
+          />
+          <figcaption>
+            <Icon name="pin" />
+            <span>Nairobi, Kenya</span>
+          </figcaption>
+        </figure>
+        <div className="founder-copy">
+          <p className="eyebrow">
+            <i /> Meet the founder
+          </p>
+          <h2>
+            Euralia <em>Shisanya.</em>
+          </h2>
+          <p className="founder-role">Founder &amp; Managing Director</p>
+          <p>
+            Euralia founded Shisanya Global Solutions Limited to help people turn business ideas
+            into viable operations. From Nairobi, she leads an integrated practice with a Kenyan
+            base and an outlook that spans African, diaspora and international markets.
+          </p>
+          <p>
+            Her approach starts with the realities of each organisation. For an entrepreneur, that
+            might mean giving structure to a first venture or blueprint. For an established team,
+            it might mean finding where work stalls and coordinating the infrastructure to move it
+            forward.
+          </p>
+          <a href="#enquiry" className="text-link">
+            Start a conversation with SGS
+          </a>
+        </div>
+      </section>
+
+      <section id="enquiry" className="enquiry">
+        <div className="wrap section enquiry-layout">
+          <div>
+            <p className="eyebrow">
+              <i /> Get in touch
+            </p>
+            <h2 ref={enquiryHeading} tabIndex={-1}>
+              Tell us about <em>your business.</em>
+            </h2>
+            <p>
+              Whether you are evaluating an enterprise blueprint, exploring Opportunity Exchange
+              access or addressing a strategic and operational decision, share a little context for
+              an initial conversation with SGS.
+            </p>
+            <div className="enquiry-location">
+              <Icon name="pin" /> Nairobi, Kenya · Serving Africa &amp; Global Markets
+            </div>
+          </div>
+
+          <div className="form-panel">
+            {status === "done" ? (
+              <div role="status" className="thanks">
+                <Icon name="check" />
+                <h3>Enquiry received.</h3>
+                <p>
+                  Your message is with SGS. The team can follow up using the email address you
+                  provided.
+                </p>
+                <button
+                  className="text-link"
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                >
+                  Write another enquiry
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={submit}>
+                {selectedConcept && (
+                  <div className="prefill-banner" role="status">
+                    <div>
+                      <small>Selected topic</small>
+                      <strong>{selectedConcept}</strong>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedConcept(null);
+                        setMessage("");
+                      }}
+                      aria-label="Clear selected topic"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                )}
+                <div className="field-pair">
+                  <label>
+                    Your name
+                    <input required autoComplete="name" name="name" maxLength={100} />
+                  </label>
+                  <label>
+                    Email address
+                    <input required type="email" autoComplete="email" name="email" maxLength={254} />
+                  </label>
+                </div>
+                <label>
+                  Organisation <span className="optional">(optional)</span>
+                  <input name="organisation" autoComplete="organization" maxLength={130} />
+                </label>
+                <label>
+                  Area of interest
+                  <select
+                    name="focus"
+                    value={focus}
+                    onChange={(e) => setFocus(e.target.value)}
+                  >
+                    {focusOptions.map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  What would you like help with?
+                  <textarea
+                    name="message"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    minLength={10}
+                    maxLength={1800}
+                    rows={4}
+                    required
+                  />
+                </label>
+                <label className="trap" aria-hidden="true">
+                  Website
+                  <input tabIndex={-1} autoComplete="off" name="website" />
+                </label>
+                <label className="consent">
+                  <input type="checkbox" required name="consent" />
+                  <span>I agree that SGS can use these details to respond to my enquiry.</span>
+                </label>
+                {notice && (
+                  <p role="alert" className="error">
+                    {notice}
+                  </p>
+                )}
+                <button type="submit" disabled={status === "sending"} className="btn gold">
+                  {status === "sending" ? "Sending…" : "Send enquiry"}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
