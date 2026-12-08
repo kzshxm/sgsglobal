@@ -59,7 +59,7 @@ export const blueprintComponents = [
   },
   {
     number: "06",
-    title: "Technology infrastructure",
+    title: "Technology architecture",
     description: "Web and software architecture, automation opportunities, operational tooling and digital delivery roadmap.",
   },
   {
@@ -308,13 +308,13 @@ export const pricingTiers = [
     product: "Turnkey business implementation",
     kes: "KSh 150,000–1M+",
     usd: "$1,154–7,692+",
-    focus: "Operations & Digital Infrastructure",
+    focus: "Operations & Digital Systems",
   },
   {
     product: "Ongoing business management",
     kes: "KSh 30,000–200,000+/mo",
     usd: "$231–1,538+/mo",
-    focus: "Operations & Digital Infrastructure",
+    focus: "Operations & Digital Systems",
   },
   {
     product: "Strategic co-development",

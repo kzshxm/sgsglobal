@@ -11,13 +11,13 @@ export interface Division {
 export const corporateIdentity = {
   legalName: "Shisanya Global Solutions Limited",
   shortName: "SGS Global",
-  positioning: "Integrated Enterprise Development, Commercial Infrastructure & Global Business Solutions",
+  positioning: "Integrated Enterprise Development, Commercial Architecture & Global Business Solutions",
   scope: "Kenya · East Africa · Pan-Africa · Diaspora · Global",
   tagline: "Your Vision. Our Infrastructure. Global Possibilities.",
   overview:
     "Shisanya Global Solutions Limited (SGS) is an integrated business advisory, enterprise development, technology and commercial solutions company headquartered in Nairobi, Kenya, serving African and international markets.",
   mission:
-    "To simplify business creation, ownership, operation and expansion by connecting capital, knowledge, technology, talent and professional expertise through an integrated commercial infrastructure.",
+    "To simplify business creation, ownership, operation and expansion by connecting capital, knowledge, technology, talent and professional expertise through an integrated commercial platform.",
   vision:
     "To become a trusted global gateway for African enterprise, intellectual property commercialization, investment, innovation and sustainable economic development.",
 } as const;
@@ -38,16 +38,16 @@ export const divisions: readonly Division[] = [
     summary:
       "Outsourced business management, executive deployment, human resources, staffing, procurement, administrative support and managed operational services.",
     role: "Implementation and ongoing enterprise management",
-    href: "/?focus=Operations+%26+Digital+Infrastructure#enquiry",
+    href: "/?focus=Operations+%26+Digital+Systems#enquiry",
     cta: "Discuss operations",
   },
   {
     number: "03",
     name: "SGS Digital",
     summary:
-      "Website development, software engineering, artificial intelligence, automation, digital marketing, branding, hosting and technology infrastructure.",
+      "Website development, software engineering, artificial intelligence, automation, digital marketing, branding, hosting and technology systems.",
     role: "Technology, brand and digital systems",
-    href: "/?focus=Operations+%26+Digital+Infrastructure#enquiry",
+    href: "/?focus=Operations+%26+Digital+Systems#enquiry",
     cta: "Discuss digital",
   },
   {
@@ -93,9 +93,8 @@ export const divisions: readonly Division[] = [
 export const sharedInfrastructure: readonly string[] = [
   "Finance",
   "Governance",
-  "Legal",
   "Compliance",
-  "Research",
+  "Market Research",
   "Technology",
   "Human Capital",
   "Business Development",

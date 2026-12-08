@@ -34,7 +34,7 @@ export const focusOptions: string[] = [
   "SGS Venture Studio & Blueprints",
   "IP Licensing & Concept Commercialization",
   "SGS Opportunity Exchange Access",
-  "Operations & Digital Infrastructure",
+  "Operations & Digital Systems",
   "Investor Pitch & Capital Readiness",
   "Help me identify the priority",
 ];

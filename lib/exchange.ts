@@ -231,7 +231,7 @@ export const maturityStages: readonly { stage: MaturityStage; code: string; desc
   {
     code: "Stage 04",
     stage: "Launch-ready",
-    description: "Complete implementation blueprint, compliance pathway and go-to-market infrastructure ready for immediate commercial rollout.",
+    description: "Complete implementation blueprint, compliance pathway and go-to-market framework ready for immediate commercial rollout.",
   },
   {
     code: "Stage 05",

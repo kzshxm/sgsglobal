@@ -64,13 +64,13 @@ const finderPaths: readonly FinderPath[] = [
   {
     situation: "We need operational management, staffing or digital systems",
     division: "SGS Operations & Digital",
-    heading: "Managed operations & digital infrastructure",
+    heading: "Managed operations & digital systems",
     summary:
       "Put reliable workflows, executive oversight, brand identity, software and automation behind a new or growing enterprise.",
     prompt: "Which operational handovers or digital capabilities are currently limiting execution?",
     output: "Clear operational ownership, managed support scope and digital delivery roadmap.",
     icon: "Operations",
-    focus: "Operations & Digital Infrastructure",
+    focus: "Operations & Digital Systems",
     serviceIndex: 1,
     ctaLabel: "Discuss operations & digital",
   },

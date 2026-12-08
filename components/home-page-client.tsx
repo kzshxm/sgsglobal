@@ -202,7 +202,7 @@ export function HomePageClient() {
               <figcaption>
                 <div>
                   <span>Shisanya Global Solutions</span>
-                  <small>Nairobi, Kenya · Global Commercial Infrastructure</small>
+                  <small>Nairobi, Kenya · Global Enterprise Platform</small>
                 </div>
                 <img
                   aria-hidden="true"
@@ -252,7 +252,7 @@ export function HomePageClient() {
                 <i /> Corporate ecosystem
               </p>
               <h2 id="ecosystem-heading">
-                Seven divisions. <em>One infrastructure.</em>
+                Seven divisions. <em>One unified platform.</em>
               </h2>
             </div>
             <p className="ecosystem-lead">
@@ -325,10 +325,10 @@ export function HomePageClient() {
               ))}
           </div>
 
-          <div className="infra-strip" aria-label="SGS Shared Corporate Infrastructure">
+          <div className="infra-strip" aria-label="SGS Corporate Infrastructure">
             <div className="infra-label">
               <Icon name="shield" />
-              <span>SGS Shared Corporate Infrastructure</span>
+              <span>SGS Corporate Infrastructure</span>
             </div>
             <ul className="infra-list">
               {sharedInfrastructure.map((item) => (
@@ -479,8 +479,8 @@ export function HomePageClient() {
             <p>
               Her approach starts with the realities of each organisation. For an entrepreneur, that
               might mean giving structure to a first venture or blueprint. For an established team,
-              it might mean finding where work stalls and coordinating the infrastructure to move it
-              forward.
+              it might mean finding where work stalls and coordinating the operational foundation to
+              move it forward.
             </p>
             <a href="#enquiry" className="text-link">
               Start a conversation with SGS
