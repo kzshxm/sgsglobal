@@ -10,9 +10,27 @@ export function DivisionPageView({
   introOverride?: string;
 }) {
   const introCopy = introOverride?.trim() || division.intro;
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `${division.name} — Shisanya Global Solutions Limited`,
+    serviceType: division.name,
+    description: division.seoDescription,
+    url: `https://sgsglobal.vercel.app/${division.slug}`,
+    provider: {
+      "@type": "Organization",
+      name: "Shisanya Global Solutions Limited",
+      url: "https://sgsglobal.vercel.app",
+    },
+    areaServed: ["Kenya", "East Africa", "Africa", "Global Diaspora"],
+  };
 
   return (
     <main id="main">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
       {/* Division Hero */}
       <section className="hero sub-hero" aria-labelledby="division-headline">
         <div className="hero-light" aria-hidden="true" />

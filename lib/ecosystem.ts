@@ -11,15 +11,15 @@ export interface Division {
 export const corporateIdentity = {
   legalName: "Shisanya Global Solutions Limited",
   shortName: "SGS Global",
-  positioning: "Integrated Enterprise Development, Commercial Architecture & Global Business Solutions",
+  positioning: "Business Advisory, Venture Creation & Enterprise Execution",
   scope: "Kenya · East Africa · Pan-Africa · Diaspora · Global",
   tagline: "Your Vision. Our Infrastructure. Global Possibilities.",
   overview:
-    "Shisanya Global Solutions Limited (SGS) is an integrated business advisory, enterprise development, technology and commercial solutions company headquartered in Nairobi, Kenya, serving African and international markets.",
+    "Based in Nairobi, Shisanya Global Solutions Limited (SGS) helps founders, investors and companies plan, launch, run and grow viable businesses across Africa and global markets.",
   mission:
-    "To simplify business creation, ownership, operation and expansion by connecting capital, knowledge, technology, talent and professional expertise through an integrated commercial platform.",
+    "To make starting, owning, running and growing a business simpler by bringing strategy, operations, technology and talent together under one roof.",
   vision:
-    "To become a trusted global gateway for African enterprise, intellectual property commercialization, investment, innovation and sustainable economic development.",
+    "To be the trusted global gateway for African enterprise, research-backed business blueprints and sustainable cross-border growth.",
 } as const;
 
 export const divisions: readonly Division[] = [
@@ -27,8 +27,8 @@ export const divisions: readonly Division[] = [
     number: "01",
     name: "SGS Advisory",
     summary:
-      "Business consulting, market research, market entry, corporate establishment, compliance coordination, management consulting, business recovery and strategic development.",
-    role: "Strategic diagnosis, structure and market readiness",
+      "Clear strategy, market entry research, company registration, compliance setup and business turnaround guidance.",
+    role: "Strategy, structure & market entry",
     href: "/advisory",
     cta: "Explore SGS Advisory",
   },
@@ -36,8 +36,8 @@ export const divisions: readonly Division[] = [
     number: "02",
     name: "SGS Operations",
     summary:
-      "Outsourced business management, executive deployment, human resources, staffing, procurement, administrative support and managed operational services.",
-    role: "Implementation and ongoing enterprise management",
+      "Hands-on business management, executive support, hiring, procurement and day-to-day operational oversight.",
+    role: "Day-to-day execution & management",
     href: "/operations",
     cta: "Explore SGS Operations",
   },
@@ -45,8 +45,8 @@ export const divisions: readonly Division[] = [
     number: "03",
     name: "SGS Digital",
     summary:
-      "Website development, software engineering, artificial intelligence, automation, digital marketing, branding, hosting and technology systems.",
-    role: "Technology, brand and digital systems",
+      "Websites, custom software, AI workflow automation, brand identity and digital growth systems built to perform.",
+    role: "Technology, brand & automation",
     href: "/digital",
     cta: "Explore SGS Digital",
   },
@@ -54,8 +54,8 @@ export const divisions: readonly Division[] = [
     number: "04",
     name: "SGS Exchange",
     summary:
-      "Business brokerage, business showcases, enterprise listings, commercial introductions and the marketplace for developed business opportunities.",
-    role: "Curated marketplace for concepts and enterprises",
+      "A curated marketplace connecting vetted buyers and investors with structured business concepts and commercial opportunities.",
+    role: "Curated opportunity marketplace",
     href: "/exchange",
     cta: "Visit Opportunity Exchange",
     featured: true,
@@ -64,8 +64,8 @@ export const divisions: readonly Division[] = [
     number: "05",
     name: "SGS Venture Studio",
     summary:
-      "Research, validation, packaging, intellectual property protection, licensing and commercialization of proprietary and authorized business concepts, investor pitches and enterprise blueprints.",
-    role: "Research-backed enterprise blueprints & IP licensing",
+      "Research-backed business blueprints, investor pitch materials, IP protection and licensing pathways ready for launch.",
+    role: "Enterprise blueprints & IP licensing",
     href: "/venture-studio",
     cta: "Explore Venture Studio",
     featured: true,
@@ -74,8 +74,8 @@ export const divisions: readonly Division[] = [
     number: "06",
     name: "SGS Ventures",
     summary:
-      "Enterprise acquisitions, business restoration, restructuring, strategic ownership, joint ventures and commercial exits through appropriate legal and investment structures.",
-    role: "Enterprise acquisition, restoration and ownership",
+      "Business acquisitions, operational turnaround, joint ventures and structured ownership exits.",
+    role: "Acquisitions, turnaround & ownership",
     href: "/ventures",
     cta: "Explore SGS Ventures",
   },
@@ -83,8 +83,8 @@ export const divisions: readonly Division[] = [
     number: "07",
     name: "SGS Global Network",
     summary:
-      "Cross-border partnerships, diaspora commercial engagement, international business development and regional market expansion.",
-    role: "International corridors and diaspora commerce",
+      "Cross-border partnerships, diaspora venture support and regional trade expansion across Africa and abroad.",
+    role: "Cross-border & diaspora corridors",
     href: "/global-network",
     cta: "Explore Global Network",
   },

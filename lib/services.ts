@@ -36,5 +36,6 @@ export const focusOptions: string[] = [
   "SGS Opportunity Exchange Access",
   "Operations & Digital Systems",
   "Investor Pitch & Capital Readiness",
+  "Data Protection & Privacy Request",
   "Help me identify the priority",
 ];

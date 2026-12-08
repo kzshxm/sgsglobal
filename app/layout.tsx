@@ -35,20 +35,33 @@ export const metadata: Metadata = {
   },
 };
 
-const organizationSchema = {
+const structuredDataGraph = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Shisanya Global Solutions Limited",
-  alternateName: "SGS Global",
-  url: siteUrl,
-  logo: `${siteUrl}/assets/SGS-symbol.svg`,
-  slogan: "Your Vision. Our Infrastructure. Global Possibilities.",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Nairobi",
-    addressCountry: "KE",
-  },
-  areaServed: ["Kenya", "East Africa", "Africa", "Global Diaspora"],
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Shisanya Global Solutions Limited",
+      alternateName: "SGS Global",
+      url: siteUrl,
+      logo: `${siteUrl}/assets/SGS-symbol.svg`,
+      slogan: "Your Vision. Our Infrastructure. Global Possibilities.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Nairobi",
+        addressCountry: "KE",
+      },
+      areaServed: ["Kenya", "East Africa", "Africa", "Global Diaspora"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Shisanya Global Solutions Limited",
+      publisher: { "@id": `${siteUrl}/#organization` },
+      inLanguage: "en-KE",
+    },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -57,7 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredDataGraph) }}
         />
         {children}
       </body>

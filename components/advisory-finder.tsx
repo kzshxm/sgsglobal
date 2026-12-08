@@ -111,7 +111,7 @@ export function AdvisoryFinder({
 
   return (
     <>
-      <button className="btn gold" type="button" onClick={show}>
+      <button className="btn ghost" type="button" onClick={show}>
         <Icon name="compass" />
         Find my starting point
       </button>

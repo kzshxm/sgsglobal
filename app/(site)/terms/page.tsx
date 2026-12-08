@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Terms of Use & Commercial Disclosures · Shisanya Global Solutions Limited",
   description:
     "Website terms of use, intellectual property boundaries, Opportunity Exchange disclosures and regulatory clarity for Shisanya Global Solutions Limited.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

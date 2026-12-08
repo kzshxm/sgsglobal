@@ -5,9 +5,10 @@ import { getCmsContentMap } from "../../lib/cms";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Shisanya Global Solutions Limited · Integrated Enterprise Development & Advisory",
+  title: "Shisanya Global Solutions Limited · Business Advisory & Venture Creation",
   description:
-    "Shisanya Global Solutions Limited (SGS) connects advisory, operations, digital systems, SGS Venture Studio and SGS Opportunity Exchange across Kenya, East Africa, Pan-Africa, diaspora and global markets.",
+    "Shisanya Global Solutions Limited (SGS) helps founders, investors and companies plan, launch, run and grow viable businesses across Kenya, East Africa and global markets.",
+  alternates: { canonical: "/" },
 };
 
 export default async function HomePage() {

@@ -2,6 +2,7 @@ import { dispatchCrmWebhook } from "../../../lib/crm-webhook";
 import { db } from "../../../lib/db";
 import { ensureDatabaseTables } from "../../../lib/db/ensure-tables";
 import { enquiries } from "../../../lib/db/schema";
+import { checkRateLimit } from "../../../lib/rate-limit";
 import { focusOptions } from "../../../lib/services";
 
 export async function POST(request: Request) {
@@ -9,6 +10,13 @@ export async function POST(request: Request) {
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
   if ((origin && (!host || new URL(origin).host !== host)) || !request.headers.get("content-type")?.startsWith("application/json")) {
     return Response.json({ error: "Please use the enquiry form on this site." }, { status: 403 });
+  }
+  const limit = checkRateLimit(request, "enquiries", 8, 10 * 60 * 1000);
+  if (!limit.allowed) {
+    return Response.json(
+      { error: "Too many submissions in a short period. Please wait a few minutes and try again." },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
+    );
   }
   if (Number(request.headers.get("content-length") || 0) > 20000) {
     return Response.json({ error: "Please shorten the enquiry." }, { status: 413 });

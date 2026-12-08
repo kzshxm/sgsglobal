@@ -10,7 +10,24 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "SGS Opportunity Exchange · Curated Enterprise Concepts & Blueprints",
   description:
-    "Explore the SGS Opportunity Exchange featuring structured enterprise concepts across technology, services, agriculture, hospitality and energy with verified NDA access and blueprint acquisition.",
+    "Explore the SGS Opportunity Exchange featuring structured business blueprints across technology, services, agriculture, hospitality and energy with verified NDA access.",
+  alternates: { canonical: "/exchange" },
+};
+
+const exchangeSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "SGS Opportunity Exchange — Shisanya Global Solutions Limited",
+  serviceType: "Curated Business Opportunity & Blueprint Marketplace",
+  description:
+    "A curated marketplace connecting verified buyers and operators with structured enterprise blueprints under confidentiality protections.",
+  url: "https://sgsglobal.vercel.app/exchange",
+  provider: {
+    "@type": "Organization",
+    name: "Shisanya Global Solutions Limited",
+    url: "https://sgsglobal.vercel.app",
+  },
+  areaServed: ["Kenya", "East Africa", "Africa", "Global Diaspora"],
 };
 
 export default async function ExchangePage() {
@@ -20,6 +37,10 @@ export default async function ExchangePage() {
 
   return (
     <main id="main">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(exchangeSchema) }}
+      />
       {/* Hero */}
       <section className="hero sub-hero exchange-hero" aria-labelledby="exchange-headline">
         <div className="hero-light" aria-hidden="true" />
@@ -34,10 +55,22 @@ export default async function ExchangePage() {
               <em>Discover your next enterprise.</em>
             </h1>
             <p className="hero-copy">
-              A curated gateway for structured enterprise blueprints and commercial opportunities
-              across East Africa, Pan-Africa and international diaspora corridors. Each listing
-              balances commercial clarity with disciplined intellectual property confidentiality.
+              Browse structured business concepts across East Africa, Pan-Africa and diaspora
+              markets. Public listings show key commercial details upfront, while full research and
+              financial models stay protected under NDA.
             </p>
+            <div className="hero-actions">
+              <Link href="/book?division=04+SGS+Exchange" className="btn gold">
+                Book a buyer briefing
+              </Link>
+              <a
+                href="/assets/SGS-Sample-Enterprise-Blueprint.pdf"
+                download="SGS-Sample-Enterprise-Blueprint.pdf"
+                className="btn ghost"
+              >
+                Download sample blueprint (PDF)
+              </a>
+            </div>
             {hasPrototypeListings && (
               <div className="prototype-notice" role="note">
                 <Icon name="info" />

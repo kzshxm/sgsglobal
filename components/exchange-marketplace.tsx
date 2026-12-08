@@ -450,12 +450,15 @@ export function ExchangeMarketplace({
                   <label className="consent consent-light">
                     <input type="checkbox" required name="consent" />
                     <span>
-                      I agree that SGS may process these details to verify my request in accordance
-                      with the{" "}
+                      I agree that SGS may process these details to verify my request under the{" "}
                       <Link href="/privacy" className="inline-legal-link" onClick={closeConcept}>
                         Privacy &amp; Data-Handling Policy
+                      </Link>{" "}
+                      and{" "}
+                      <Link href="/terms" className="inline-legal-link" onClick={closeConcept}>
+                        Terms of Use
                       </Link>
-                      .
+                      . I may request access or deletion at any time.
                     </span>
                   </label>
 

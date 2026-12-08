@@ -161,13 +161,14 @@ export function HomePageClient({ cms }: { cms?: Record<string, string> } = {}) {
             <p className="hero-subtitle">{corporateIdentity.positioning}</p>
             <p className="hero-copy">
               {cms?.["home.hero.copy"] ||
-                `Headquartered in Nairobi, ${corporateIdentity.legalName} provides an integrated commercial ecosystem through which entrepreneurs, investors and organisations conceptualize, establish, operate and scale viable enterprises.`}
+                `From our headquarters in Nairobi, ${corporateIdentity.legalName} gives founders, investors and organisations one clear platform to plan, launch, run and grow viable businesses.`}
             </p>
             <div className="hero-actions">
-              <AdvisoryFinder onSelectFocus={focusEnquiry} />
-              <Link className="btn ghost" href="/venture-studio">
-                Explore Venture Studio
+              <Link className="btn gold" href="/book">
+                <Icon name="compass" />
+                Book a consultation
               </Link>
+              <AdvisoryFinder onSelectFocus={focusEnquiry} />
             </div>
           </div>
 
@@ -255,9 +256,9 @@ export function HomePageClient({ cms }: { cms?: Record<string, string> } = {}) {
               </h2>
             </div>
             <p className="ecosystem-lead">
-              {corporateIdentity.overview} Rather than disconnected services, SGS unites advisory,
-              operations, technology, venture creation and cross-border commerce across the entire
-              enterprise lifecycle.
+              {corporateIdentity.overview} Instead of juggling separate consultants, agencies and
+              operators, SGS connects strategy, operations, digital systems and ready-to-launch
+              business blueprints in one place.
             </p>
           </div>
 
@@ -472,15 +473,15 @@ export function HomePageClient({ cms }: { cms?: Record<string, string> } = {}) {
             </div>
             <p>
               {cms?.["home.team.bio1"] ||
-                "Euralia founded Shisanya Global Solutions Limited to help people turn business ideas into viable operations. From Nairobi, she leads an integrated practice with a Kenyan base and an outlook that spans African, diaspora and international markets."}
+                "Euralia founded Shisanya Global Solutions Limited to help turn promising ideas into working, well-run businesses. From Nairobi, she leads a practical team serving Kenyan, East African, diaspora and international clients."}
             </p>
             <p>
               {cms?.["home.team.bio2"] ||
-                "Her approach starts with the realities of each organisation. For an entrepreneur, that might mean giving structure to a first venture or blueprint. For an established team, it might mean finding where work stalls and coordinating the operational foundation to move it forward."}
+                "Every engagement starts with what is really happening on the ground. For a new founder, that means turning an idea into a structured launch plan. For an established team, it means fixing bottlenecks and putting reliable systems in place."}
             </p>
-            <a href="#enquiry" className="text-link">
-              Start a conversation with SGS
-            </a>
+            <Link href="/book" className="text-link">
+              Book a consultation with SGS
+            </Link>
           </div>
         </div>
       </section>
@@ -495,9 +496,9 @@ export function HomePageClient({ cms }: { cms?: Record<string, string> } = {}) {
               Tell us about <em>your business.</em>
             </h2>
             <p>
-              Whether you are evaluating an enterprise blueprint, exploring Opportunity Exchange
-              access or addressing a strategic and operational decision, share a little context for
-              an initial conversation with SGS.
+              Whether you want to review a business blueprint, request Opportunity Exchange access
+              or work through a key business decision, tell us a little about your goals and we will
+              follow up directly.
             </p>
             <div className="enquiry-location">
               <Icon name="pin" /> Nairobi, Kenya · Serving Africa &amp; Global Markets
@@ -593,11 +594,15 @@ export function HomePageClient({ cms }: { cms?: Record<string, string> } = {}) {
                 <label className="consent">
                   <input type="checkbox" required name="consent" />
                   <span>
-                    I agree that SGS can use these details to respond to my enquiry under our{" "}
+                    I agree that SGS may use these details to respond to my enquiry under our{" "}
                     <Link href="/privacy" className="inline-legal-link-dark">
                       Privacy &amp; Data-Handling Policy
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/terms" className="inline-legal-link-dark">
+                      Terms of Use
                     </Link>
-                    .
+                    . I may request access or deletion at any time.
                   </span>
                 </label>
                 {notice && (
