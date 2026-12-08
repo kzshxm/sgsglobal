@@ -32,7 +32,8 @@ export function ExchangeMarketplace() {
   }
 
   return (
-    <section className="wrap section" id="catalog" aria-labelledby="catalog-heading">
+    <section className="surface-band surface-warm" id="catalog" aria-labelledby="catalog-heading">
+      <div className="wrap section">
       <div className="exchange-toolbar">
         <div>
           <p className="eyebrow">
@@ -204,6 +205,7 @@ export function ExchangeMarketplace() {
           </div>
         )}
       </dialog>
+      </div>
     </section>
   );
 }

@@ -92,35 +92,37 @@ export default function VentureStudioPage() {
       </section>
 
       {/* Who We Serve */}
-      <section className="wrap section" id="who-we-serve" aria-labelledby="serve-heading">
-        <div className="section-head-split">
-          <div>
-            <p className="eyebrow">
-              <i /> Who we serve
+      <section className="surface-band surface-warm" id="who-we-serve" aria-labelledby="serve-heading">
+        <div className="wrap section">
+          <div className="section-head-split">
+            <div>
+              <p className="eyebrow">
+                <i /> Who we serve
+              </p>
+              <h2 id="serve-heading">
+                Five client pathways to <em>enterprise creation.</em>
+              </h2>
+            </div>
+            <p className="section-lead">
+              Whether you bring capital, an early concept, operational ambition or an established
+              company ready to expand, SGS Venture Studio provides a structured route from
+              opportunity to execution.
             </p>
-            <h2 id="serve-heading">
-              Five client pathways to <em>enterprise creation.</em>
-            </h2>
           </div>
-          <p className="section-lead">
-            Whether you bring capital, an early concept, operational ambition or an established
-            company ready to expand, SGS Venture Studio provides a structured route from
-            opportunity to execution.
-          </p>
-        </div>
 
-        <div className="pathway-grid">
-          {clientPathways.map((item) => (
-            <article key={item.number} className="pathway-card">
-              <span className="card-num">{item.number}</span>
-              <h3>{item.profile}</h3>
-              <p className="pathway-situation">{item.situation}</p>
-              <div className="pathway-solution">
-                <strong>SGS solution</strong>
-                <p>{item.solution}</p>
-              </div>
-            </article>
-          ))}
+          <div className="pathway-grid">
+            {clientPathways.map((item) => (
+              <article key={item.number} className="pathway-card">
+                <span className="card-num">{item.number}</span>
+                <h3>{item.profile}</h3>
+                <p className="pathway-situation">{item.situation}</p>
+                <div className="pathway-solution">
+                  <strong>SGS solution</strong>
+                  <p>{item.solution}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -169,34 +171,36 @@ export default function VentureStudioPage() {
       </section>
 
       {/* Commercialization & Licensing Models */}
-      <section className="wrap section" id="commercialization" aria-labelledby="models-heading">
-        <div className="section-head-split">
-          <div>
-            <p className="eyebrow">
-              <i /> Commercialization &amp; licensing
+      <section className="surface-band surface-warm" id="commercialization" aria-labelledby="models-heading">
+        <div className="wrap section">
+          <div className="section-head-split">
+            <div>
+              <p className="eyebrow">
+                <i /> Commercialization &amp; licensing
+              </p>
+              <h2 id="models-heading">
+                Seven pathways to <em>license, launch or scale.</em>
+              </h2>
+            </div>
+            <p className="section-lead">
+              Commercial rights are structured to match the buyer’s goals and geographic scope—from
+              localized multi-market licensing to turnkey implementation and managed operations. Any
+              franchise-style expansion undergoes dedicated legal and commercial review.
             </p>
-            <h2 id="models-heading">
-              Seven pathways to <em>license, launch or scale.</em>
-            </h2>
           </div>
-          <p className="section-lead">
-            Commercial rights are structured to match the buyer’s goals and geographic scope—from
-            localized multi-market licensing to turnkey implementation and managed operations. Any
-            franchise-style expansion undergoes dedicated legal and commercial review.
-          </p>
-        </div>
 
-        <div className="model-grid">
-          {commercializationModels.map((model) => (
-            <article key={model.number} className="model-card">
-              <div className="model-top">
-                <span className="card-num">{model.number}</span>
-                <span className="model-tag">{model.structure}</span>
-              </div>
-              <h3>{model.title}</h3>
-              <p>{model.description}</p>
-            </article>
-          ))}
+          <div className="model-grid">
+            {commercializationModels.map((model) => (
+              <article key={model.number} className="model-card">
+                <div className="model-top">
+                  <span className="card-num">{model.number}</span>
+                  <span className="model-tag">{model.structure}</span>
+                </div>
+                <h3>{model.title}</h3>
+                <p>{model.description}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -384,8 +388,8 @@ export default function VentureStudioPage() {
       </section>
 
       {/* Investor Pitch & Capital Readiness */}
-      <section className="wrap section" id="capital-readiness" aria-labelledby="capital-heading">
-        <div className="capital-layout">
+      <section className="surface-band surface-warm" id="capital-readiness" aria-labelledby="capital-heading">
+        <div className="wrap section capital-layout">
           <div>
             <p className="eyebrow">
               <i /> Investor pitch &amp; capital readiness

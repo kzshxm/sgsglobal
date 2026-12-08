@@ -114,31 +114,33 @@ export default function ExchangePage() {
       </section>
 
       {/* Venture Maturity Stages */}
-      <section className="wrap section" id="maturity-stages" aria-labelledby="stages-heading">
-        <div className="section-head-split">
-          <div>
-            <p className="eyebrow">
-              <i /> Venture maturity stages
+      <section className="surface-band surface-warm" id="maturity-stages" aria-labelledby="stages-heading">
+        <div className="wrap section">
+          <div className="section-head-split">
+            <div>
+              <p className="eyebrow">
+                <i /> Venture maturity stages
+              </p>
+              <h2 id="stages-heading">
+                Clear distinction between concept and <em>operating business.</em>
+              </h2>
+            </div>
+            <p className="section-lead">
+              Every listing on the SGS Opportunity Exchange is assigned an explicit maturity
+              classification so prospective buyers and operators never confuse an early commercial
+              concept with a trading, revenue-generating enterprise.
             </p>
-            <h2 id="stages-heading">
-              Clear distinction between concept and <em>operating business.</em>
-            </h2>
           </div>
-          <p className="section-lead">
-            Every listing on the SGS Opportunity Exchange is assigned an explicit maturity
-            classification so prospective buyers and operators never confuse an early commercial
-            concept with a trading, revenue-generating enterprise.
-          </p>
-        </div>
 
-        <div className="maturity-grid">
-          {maturityStages.map((item) => (
-            <article key={item.stage} className="maturity-card">
-              <span className="maturity-code">{item.code}</span>
-              <h3>{item.stage}</h3>
-              <p>{item.description}</p>
-            </article>
-          ))}
+          <div className="maturity-grid">
+            {maturityStages.map((item) => (
+              <article key={item.stage} className="maturity-card">
+                <span className="maturity-code">{item.code}</span>
+                <h3>{item.stage}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
