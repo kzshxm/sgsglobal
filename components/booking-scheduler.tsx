@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
+import { buildConsultationIcs, buildGoogleCalendarUrl } from "../lib/calendar";
 import { Icon } from "./icons";
 
 const divisionOptions = [
@@ -48,8 +49,14 @@ const meetingFormats = [
   "In-person (Nairobi)",
 ] as const;
 
-function getUpcomingWeekdays(count = 10): { iso: string; label: string; shortDay: string }[] {
-  const days: { iso: string; label: string; shortDay: string }[] = [];
+interface WeekdayOption {
+  iso: string;
+  label: string;
+  shortDay: string;
+}
+
+function getUpcomingWeekdays(count = 10): WeekdayOption[] {
+  const days: WeekdayOption[] = [];
   const cursor = new Date();
   cursor.setDate(cursor.getDate() + 1);
   const labelFmt = new Intl.DateTimeFormat("en-KE", { month: "short", day: "numeric" });
@@ -72,42 +79,6 @@ function getUpcomingWeekdays(count = 10): { iso: string; label: string; shortDay
   return days;
 }
 
-function buildIcsFile(booking: {
-  consultationType: string;
-  division: string;
-  preferredDate: string;
-  preferredSlot: string;
-  format: string;
-  name: string;
-}) {
-  const hourMatch = booking.preferredSlot.match(/^(\d{2}):(\d{2})/);
-  const hh = hourMatch ? Number(hourMatch[1]) : 10;
-  const mm = hourMatch ? Number(hourMatch[2]) : 0;
-  const datePart = booking.preferredDate.replace(/-/g, "");
-  // Convert EAT (UTC+3) to UTC for clean universal .ics import
-  const startUtcHour = String(Math.max(0, hh - 3)).padStart(2, "0");
-  const startUtcMin = String(mm).padStart(2, "0");
-  const endDate = new Date(`${booking.preferredDate}T${String(hh).padStart(2, "0")}:${startUtcMin}:00+03:00`);
-  endDate.setMinutes(endDate.getMinutes() + 45);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  const endUtc = `${endDate.getUTCFullYear()}${pad(endDate.getUTCMonth() + 1)}${pad(endDate.getUTCDate())}T${pad(endDate.getUTCHours())}${pad(endDate.getUTCMinutes())}00Z`;
-  const startUtc = `${datePart}T${startUtcHour}${startUtcMin}00Z`;
-
-  return [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Shisanya Global Solutions Limited//Consultation//EN",
-    "BEGIN:VEVENT",
-    `DTSTART:${startUtc}`,
-    `DTEND:${endUtc}`,
-    `SUMMARY:SGS Consultation — ${booking.division}`,
-    `DESCRIPTION:${booking.consultationType} (${booking.format}) requested by ${booking.name}. Pending confirmation from Shisanya Global Solutions Limited.`,
-    "LOCATION:Nairobi / Online",
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
-}
-
 function DivisionParamSync({ onDivision }: { onDivision: (val: string) => void }) {
   const params = useSearchParams();
   const division = params.get("division");
@@ -120,15 +91,16 @@ function DivisionParamSync({ onDivision }: { onDivision: (val: string) => void }
 }
 
 export function BookingScheduler({ externalUrl }: { externalUrl?: string }) {
-  const upcomingDays = useMemo(() => getUpcomingWeekdays(10), []);
+  const [upcomingDays, setUpcomingDays] = useState<WeekdayOption[]>(() => getUpcomingWeekdays(10));
   const [division, setDivision] = useState<string>(divisionOptions[0]);
   const [consultationType, setConsultationType] = useState<string>(consultationTypes[0].label);
-  const [preferredDate, setPreferredDate] = useState<string>(upcomingDays[0]?.iso ?? "");
+  const [preferredDate, setPreferredDate] = useState<string>(() => getUpcomingWeekdays(1)[0]?.iso ?? "");
   const [preferredSlot, setPreferredSlot] = useState<string>(timeSlots[1]);
   const [format, setFormat] = useState<string>(meetingFormats[0]);
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [errorText, setErrorText] = useState("");
   const [confirmed, setConfirmed] = useState<{
+    id: string;
     name: string;
     email: string;
     division: string;
@@ -136,8 +108,17 @@ export function BookingScheduler({ externalUrl }: { externalUrl?: string }) {
     preferredDate: string;
     preferredSlot: string;
     format: string;
+    notes: string;
+    emailSent: boolean;
   } | null>(null);
   const requestId = useRef("");
+
+  // Refresh weekday options on the client so static prerendered pages never show stale build-day dates
+  useEffect(() => {
+    const fresh = getUpcomingWeekdays(10);
+    setUpcomingDays(fresh);
+    setPreferredDate((prev) => (fresh.some((d) => d.iso === prev) ? prev : fresh[0]?.iso ?? prev));
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -160,7 +141,7 @@ export function BookingScheduler({ externalUrl }: { externalUrl?: string }) {
       preferredSlot,
       format,
       notes: String(fd.get("notes") || "").trim(),
-      website: String(fd.get("website") || ""),
+      company_fax_hp: String(fd.get("company_fax_hp") || ""),
       consent: fd.get("consent") === "on",
     };
 
@@ -170,11 +151,16 @@ export function BookingScheduler({ externalUrl }: { externalUrl?: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const result = (await response.json()) as { booked?: boolean; error?: string };
+      const result = (await response.json()) as {
+        booked?: boolean;
+        emailSent?: boolean;
+        error?: string;
+      };
       if (!response.ok || !result.booked) {
         throw new Error(result.error || "Could not submit your booking request. Please try again.");
       }
       setConfirmed({
+        id: payload.id,
         name: payload.name,
         email: payload.email,
         division: payload.division,
@@ -182,6 +168,8 @@ export function BookingScheduler({ externalUrl }: { externalUrl?: string }) {
         preferredDate: payload.preferredDate,
         preferredSlot: payload.preferredSlot,
         format: payload.format,
+        notes: payload.notes,
+        emailSent: Boolean(result.emailSent),
       });
       setStatus("done");
       form.reset();
@@ -198,7 +186,10 @@ export function BookingScheduler({ externalUrl }: { externalUrl?: string }) {
 
   function downloadIcs() {
     if (!confirmed) return;
-    const content = buildIcsFile(confirmed);
+    const content = buildConsultationIcs({
+      ...confirmed,
+      statusLabel: "REQUESTED",
+    });
     const blob = new Blob([content], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -273,9 +264,20 @@ export function BookingScheduler({ externalUrl }: { externalUrl?: string }) {
               <Icon name="check" />
               <h3>Consultation request received.</h3>
               <p>
-                Thank you, <strong>{confirmed.name}</strong>. Your preferred slot has been recorded
-                with Shisanya Global Solutions Limited. We will confirm or coordinate the meeting
-                link via <strong>{confirmed.email}</strong>.
+                Thank you, <strong>{confirmed.name}</strong>.{" "}
+                {confirmed.emailSent ? (
+                  <>
+                    A confirmation email with your calendar invite (<code>.ics</code>) has been sent
+                    to <strong>{confirmed.email}</strong>. Our Nairobi team will confirm your final
+                    meeting link within 1 business day.
+                  </>
+                ) : (
+                  <>
+                    Your preferred slot has been recorded with Shisanya Global Solutions Limited.
+                    Our Nairobi team will confirm and send your meeting link to{" "}
+                    <strong>{confirmed.email}</strong> within 1 business day.
+                  </>
+                )}
               </p>
               <dl className="modal-metrics">
                 <div>
@@ -298,8 +300,16 @@ export function BookingScheduler({ externalUrl }: { externalUrl?: string }) {
                 </div>
               </dl>
               <div className="hero-actions">
-                <button type="button" className="btn gold" onClick={downloadIcs}>
-                  Download calendar invite (.ics)
+                <a
+                  href={buildGoogleCalendarUrl(confirmed)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn gold"
+                >
+                  Add to Google Calendar
+                </a>
+                <button type="button" className="btn-outline" onClick={downloadIcs}>
+                  Download invite (.ics)
                 </button>
                 <button
                   type="button"
@@ -417,8 +427,8 @@ export function BookingScheduler({ externalUrl }: { externalUrl?: string }) {
               </label>
 
               <label className="trap" aria-hidden="true">
-                Website
-                <input tabIndex={-1} autoComplete="off" name="website" />
+                Fax
+                <input tabIndex={-1} autoComplete="new-password" name="company_fax_hp" />
               </label>
 
               <label className="consent consent-light">

@@ -48,7 +48,12 @@ function AppointmentRow({ row }: { row: SerializedAppointment }) {
         body: JSON.stringify({ status: nextStatus }),
       });
       if (!response.ok) throw new Error("Update failed");
-      setFeedback("Updated");
+      const data = (await response.json().catch(() => ({}))) as { emailSent?: boolean };
+      setFeedback(
+        nextStatus === "confirmed" && data.emailSent
+          ? "Confirmed & invite emailed"
+          : "Updated",
+      );
     } catch {
       setFeedback("Could not save");
     } finally {

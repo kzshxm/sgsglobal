@@ -7,6 +7,7 @@ import {
   appointmentStatuses,
   type AppointmentStatus,
 } from "../../../../../lib/db/schema";
+import { sendAppointmentConfirmedEmail } from "../../../../../lib/email";
 
 export async function PATCH(
   request: Request,
@@ -30,6 +31,26 @@ export async function PATCH(
     return Response.json({ error: "Invalid appointment status" }, { status: 422 });
   }
   await ensureDatabaseTables();
-  await db.update(appointments).set({ status: body.status }).where(eq(appointments.id, id));
-  return Response.json({ ok: true });
+  const [updated] = await db
+    .update(appointments)
+    .set({ status: body.status })
+    .where(eq(appointments.id, id))
+    .returning();
+
+  let emailSent = false;
+  if (updated && body.status === "confirmed") {
+    emailSent = await sendAppointmentConfirmedEmail({
+      id: updated.id,
+      name: updated.name,
+      email: updated.email,
+      division: updated.division,
+      consultationType: updated.consultationType,
+      preferredDate: updated.preferredDate,
+      preferredSlot: updated.preferredSlot,
+      format: updated.format,
+      notes: updated.notes,
+    });
+  }
+
+  return Response.json({ ok: true, emailSent });
 }
