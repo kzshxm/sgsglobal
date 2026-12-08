@@ -91,11 +91,10 @@ export const divisions: readonly Division[] = [
 ];
 
 export const sharedInfrastructure: readonly string[] = [
-  "Finance",
-  "Governance",
+  "Market Research & Entry",
   "Compliance",
-  "Market Research",
+  "Governance",
+  "Business Development",
   "Technology",
   "Human Capital",
-  "Business Development",
 ];
