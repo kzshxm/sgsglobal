@@ -140,10 +140,9 @@ export function HomePageClient() {
             <div className="hero-kicker">
               <span /> {corporateIdentity.scope}
             </div>
-            <h1 id="headline">
-              Your Vision. Our Infrastructure.
-              <br />
-              <em>Global Possibilities.</em>
+            <h1 id="headline" className="hero-title-lockup">
+              <span className="hero-title-main">YOUR VISION. OUR INFRASTRUCTURE.</span>
+              <em className="hero-title-sub">Global Possibilities.</em>
             </h1>
             <p className="hero-subtitle">{corporateIdentity.positioning}</p>
             <p className="hero-copy">
@@ -159,14 +158,14 @@ export function HomePageClient() {
             </div>
           </div>
 
-          <div className="portrait-stage">
+          <div className="portrait-stage company-stage">
             <div className="orbits" aria-hidden="true">
               <i />
               <i />
               <i />
             </div>
             <figure
-              className="portrait-glass"
+              className="company-glass"
               onPointerMove={(e) => {
                 if (e.pointerType !== "mouse") return;
                 const box = e.currentTarget.getBoundingClientRect();
@@ -177,17 +176,19 @@ export function HomePageClient() {
               }}
               onPointerLeave={(e) => e.currentTarget.style.removeProperty("--shine")}
             >
-              <img
-                src="/assets/euralia-shisanya.webp"
-                alt="Euralia Shisanya, founder of Shisanya Global Solutions Limited"
-                width={958}
-                height={962}
-                fetchPriority="high"
-              />
+              <div className="company-photo-frame">
+                <img
+                  src="/assets/sgs-company-hero.jpg"
+                  alt="Shisanya Global Solutions Limited over the Nairobi skyline"
+                  width={1024}
+                  height={537}
+                  fetchPriority="high"
+                />
+              </div>
               <figcaption>
                 <div>
-                  <span>Euralia Shisanya</span>
-                  <small>Founder &amp; Managing Director</small>
+                  <span>Shisanya Global Solutions</span>
+                  <small>Nairobi, Kenya · Global Commercial Infrastructure</small>
                 </div>
                 <img
                   aria-hidden="true"
@@ -297,54 +298,56 @@ export function HomePageClient() {
         </div>
       </section>
 
-      <section className="wrap section service-layout" id="services" aria-labelledby="services-heading">
-        <div className="section-intro">
-          <p className="eyebrow">
-            <i /> Advisory services
-          </p>
-          <h2 id="services-heading">
-            Where we can <em>help.</em>
-          </h2>
-          <p>
-            From an early business idea to an established operation, the right starting point
-            depends on the decision in front of you.
-          </p>
-        </div>
+      <section className="surface-band surface-warm" id="services" aria-labelledby="services-heading">
+        <div className="wrap section service-layout">
+          <div className="section-intro">
+            <p className="eyebrow">
+              <i /> Advisory services
+            </p>
+            <h2 id="services-heading">
+              Where we can <em>help.</em>
+            </h2>
+            <p>
+              From an early business idea to an established operation, the right starting point
+              depends on the decision in front of you.
+            </p>
+          </div>
 
-        <div className="service-list">
-          {services.map((s, i) => (
-            <article key={s.title} className={activeService === i ? "service is-open" : "service"}>
-              <h3>
-                <button
-                  type="button"
-                  aria-expanded={activeService === i}
-                  aria-controls={`detail-${i}`}
-                  onClick={() => setActiveService(activeService === i ? null : i)}
-                >
-                  {s.heading}
-                  <span aria-hidden="true">{activeService === i ? "−" : "+"}</span>
-                </button>
-              </h3>
-              <div id={`detail-${i}`} hidden={activeService !== i} className="service-detail">
-                <p className="summary">{s.summary}</p>
-                <p>{s.detail}</p>
-                <p className="outcome">
-                  <strong>What you can take forward</strong>
-                  {s.output}
-                </p>
-                <a
-                  className="text-link"
-                  href="#enquiry"
-                  onClick={() => {
-                    setFocus(s.title);
-                    if (status === "done") setStatus("idle");
-                  }}
-                >
-                  Discuss {s.title.toLowerCase()}
-                </a>
-              </div>
-            </article>
-          ))}
+          <div className="service-list">
+            {services.map((s, i) => (
+              <article key={s.title} className={activeService === i ? "service is-open" : "service"}>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={activeService === i}
+                    aria-controls={`detail-${i}`}
+                    onClick={() => setActiveService(activeService === i ? null : i)}
+                  >
+                    {s.heading}
+                    <span aria-hidden="true">{activeService === i ? "−" : "+"}</span>
+                  </button>
+                </h3>
+                <div id={`detail-${i}`} hidden={activeService !== i} className="service-detail">
+                  <p className="summary">{s.summary}</p>
+                  <p>{s.detail}</p>
+                  <p className="outcome">
+                    <strong>What you can take forward</strong>
+                    {s.output}
+                  </p>
+                  <a
+                    className="text-link"
+                    href="#enquiry"
+                    onClick={() => {
+                      setFocus(s.title);
+                      if (status === "done") setStatus("idle");
+                    }}
+                  >
+                    Discuss {s.title.toLowerCase()}
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -374,42 +377,74 @@ export function HomePageClient() {
         </div>
       </section>
 
-      <section id="founder" className="wrap section founder-layout">
-        <figure className="nairobi-card">
-          <img
-            src="/assets/nairobi.webp"
-            width={1536}
-            height={1024}
-            loading="lazy"
-            alt="Monochrome architectural illustration of Nairobi’s central business district"
-          />
-          <figcaption>
-            <Icon name="pin" />
-            <span>Nairobi, Kenya</span>
-          </figcaption>
-        </figure>
-        <div className="founder-copy">
-          <p className="eyebrow">
-            <i /> Meet the founder
-          </p>
-          <h2>
-            Euralia <em>Shisanya.</em>
-          </h2>
-          <p className="founder-role">Founder &amp; Managing Director</p>
-          <p>
-            Euralia founded Shisanya Global Solutions Limited to help people turn business ideas
-            into viable operations. From Nairobi, she leads an integrated practice with a Kenyan
-            base and an outlook that spans African, diaspora and international markets.
-          </p>
-          <p>
-            Her approach starts with the realities of each organisation. For an entrepreneur, that
-            might mean giving structure to a first venture or blueprint. For an established team,
-            it might mean finding where work stalls and coordinating the infrastructure to move it
-            forward.
-          </p>
-          <a href="#enquiry" className="text-link">
-            Start a conversation with SGS
-          </a>
+      <section id="founder" className="surface-band surface-founder">
+        <div className="wrap section founder-layout">
+          <div className="founder-stage">
+            <div className="orbits orbits-founder" aria-hidden="true">
+              <i />
+              <i />
+            </div>
+            <figure
+              className="portrait-glass founder-portrait-glass"
+              onPointerMove={(e) => {
+                if (e.pointerType !== "mouse") return;
+                const box = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty(
+                  "--shine",
+                  (((e.clientX - box.left) / box.width) * 100).toFixed(1) + "%",
+                );
+              }}
+              onPointerLeave={(e) => e.currentTarget.style.removeProperty("--shine")}
+            >
+              <img
+                src="/assets/euralia-shisanya.webp"
+                alt="Euralia Shisanya, founder of Shisanya Global Solutions Limited"
+                width={958}
+                height={962}
+                loading="lazy"
+              />
+              <figcaption>
+                <div>
+                  <span>Euralia Shisanya</span>
+                  <small>Founder &amp; Managing Director</small>
+                </div>
+                <img
+                  aria-hidden="true"
+                  src="/assets/SGS-symbol.svg"
+                  alt=""
+                  width={44}
+                  height={39}
+                />
+              </figcaption>
+            </figure>
+          </div>
+          <div className="founder-copy">
+            <p className="eyebrow">
+              <i /> Meet the founder
+            </p>
+            <h2>
+              Euralia <em>Shisanya.</em>
+            </h2>
+            <p className="founder-role">Founder &amp; Managing Director</p>
+            <div className="founder-location-pill">
+              <Icon name="pin" />
+              <span>Nairobi, Kenya</span>
+            </div>
+            <p>
+              Euralia founded Shisanya Global Solutions Limited to help people turn business ideas
+              into viable operations. From Nairobi, she leads an integrated practice with a Kenyan
+              base and an outlook that spans African, diaspora and international markets.
+            </p>
+            <p>
+              Her approach starts with the realities of each organisation. For an entrepreneur, that
+              might mean giving structure to a first venture or blueprint. For an established team,
+              it might mean finding where work stalls and coordinating the infrastructure to move it
+              forward.
+            </p>
+            <a href="#enquiry" className="text-link">
+              Start a conversation with SGS
+            </a>
+          </div>
         </div>
       </section>
 
