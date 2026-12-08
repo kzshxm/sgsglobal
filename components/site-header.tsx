@@ -8,8 +8,32 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [menu, setMenu] = useState(false);
   const [section, setSection] = useState("");
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
   const menuButton = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    let raf = 0;
+    const updateScroll = () => {
+      raf = 0;
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0);
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(updateScroll);
+    };
+    updateScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (pathname !== "/") return;
@@ -57,7 +81,7 @@ export function SiteHeader() {
   const isHome = pathname === "/";
 
   return (
-    <header className="masthead">
+    <header className={scrolled ? "masthead is-scrolled" : "masthead"}>
       <div className="wrap mast-inner">
         <Link className="brand" href="/" onClick={closeMenu} aria-label="Shisanya Global Solutions, home">
           <img
@@ -102,7 +126,7 @@ export function SiteHeader() {
             onClick={closeMenu}
             aria-current={isHome && section === "founder" ? "location" : undefined}
           >
-            Meet Euralia
+            Meet the Team
           </Link>
           <Link
             href="/#enquiry"
@@ -133,6 +157,10 @@ export function SiteHeader() {
             </>
           )}
         </button>
+
+        <div className="mast-progress" aria-hidden="true">
+          <span style={{ transform: `scaleX(${(progress / 100).toFixed(4)})` }} />
+        </div>
       </div>
     </header>
   );
