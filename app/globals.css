@@ -464,9 +464,26 @@ section[id]{scroll-margin-top:96px}
 @keyframes orbit-float-a{from{transform:rotate(-32deg) translateY(0)}to{transform:rotate(-28.5deg) translateY(-7px)}}
 @keyframes orbit-float-b{from{transform:rotate(33deg) translateY(0)}to{transform:rotate(29.5deg) translateY(7px)}}
 
-/* Graceful scroll-reveal transitions */
-[data-reveal="pending"]{opacity:0;transform:translateY(16px)}
-[data-reveal="shown"]{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1),box-shadow .24s ease,border-color .22s ease,background .22s ease}
+/* Graceful scroll-reveal transitions (accessible: never hides text from DOM/AT) */
+[data-reveal="pending"]{opacity:.98;transform:translateY(10px)}
+[data-reveal="shown"]{opacity:1;transform:none;transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1),box-shadow .24s ease,border-color .22s ease,background .22s ease}
+
+/* Sample Enterprise Blueprint Showcase (/venture-studio) */
+.sample-blueprint-showcase{margin-top:34px;padding:clamp(24px,3.6vw,38px);border-radius:28px;border:1px solid rgba(227,199,140,.42);background:linear-gradient(135deg,rgba(12,35,53,.96),rgba(19,53,77,.92) 56%,rgba(28,67,88,.94));color:#f3f7f9;box-shadow:inset 0 1.5px 1px rgba(255,253,234,.28),0 26px 56px rgba(7,22,36,.24);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr);gap:clamp(22px,4vw,44px);align-items:center}
+.sample-blueprint-copy h3{font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,2.3vw,2.05rem);line-height:1.18;color:#fff;margin:0 0 12px}
+.sample-blueprint-copy p:not(.eyebrow){color:#d4e2ea;font-size:.98rem;line-height:1.65;margin:0 0 14px}
+.sample-blueprint-copy strong{color:#f5dda7}
+.sample-highlights{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:7px;font-size:.9rem;color:#e6f0f5}
+.sample-highlights li{position:relative;padding-left:18px}
+.sample-highlights li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.sample-blueprint-preview{padding:22px 24px;border-radius:22px;border:1px solid rgba(214,239,252,.28);background:rgba(255,255,255,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.sample-doc-tag{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);padding:4px 10px;border-radius:99px;border:1px solid rgba(227,199,140,.45);background:rgba(227,199,140,.12);margin-bottom:10px}
+.sample-blueprint-preview h4{font-family:var(--sans);font-weight:700;font-size:1.05rem;color:#fff;margin:0 0 12px}
+.sample-blueprint-preview ol{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.sample-blueprint-preview li{padding-top:10px;border-top:1px solid rgba(214,239,252,.14)}
+.sample-blueprint-preview li:first-child{padding-top:0;border-top:0}
+.sample-blueprint-preview li strong{display:block;font-size:.88rem;font-weight:700;color:#f5dda7;margin-bottom:2px}
+.sample-blueprint-preview li span{display:block;font-size:.84rem;line-height:1.45;color:#d2e0e8}
 
 /* Division Detail Pages, Booking Scheduler, Legal Documentation & Exchange NDA Modal */
 .division-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
@@ -538,7 +555,7 @@ section[id]{scroll-margin-top:96px}
  .division-grid,.pathway-grid,.model-grid,.concept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .chain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .access-grid,.maturity-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .intel-layout,.ip-split,.sub-hero-grid,.booking-layout{grid-template-columns:1fr}
+ .intel-layout,.ip-split,.sub-hero-grid,.booking-layout,.sample-blueprint-showcase{grid-template-columns:1fr}
  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:1000px){

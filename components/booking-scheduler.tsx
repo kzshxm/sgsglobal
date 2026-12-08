@@ -424,12 +424,16 @@ export function BookingScheduler({ externalUrl }: { externalUrl?: string }) {
               <label className="consent consent-light">
                 <input type="checkbox" required name="consent" />
                 <span>
-                  I agree that SGS may use these details to schedule and confirm my consultation in
-                  accordance with the{" "}
+                  I agree that SGS may use these details to schedule and confirm my consultation
+                  under the{" "}
                   <Link href="/privacy" className="inline-legal-link">
                     Privacy &amp; Data-Handling Policy
+                  </Link>{" "}
+                  and{" "}
+                  <Link href="/terms" className="inline-legal-link">
+                    Terms of Use
                   </Link>
-                  .
+                  . I may request access or deletion at any time.
                 </span>
               </label>
 

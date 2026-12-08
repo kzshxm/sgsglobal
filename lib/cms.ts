@@ -17,7 +17,7 @@ export const defaultCmsDefinitions: readonly CmsBlockDefinition[] = [
     key: "home.hero.copy",
     section: "Home",
     label: "Hero introductory paragraph",
-    defaultValue: `Headquartered in Nairobi, ${corporateIdentity.legalName} provides an integrated commercial ecosystem through which entrepreneurs, investors and organisations conceptualize, establish, operate and scale viable enterprises.`,
+    defaultValue: `From our headquarters in Nairobi, ${corporateIdentity.legalName} gives founders, investors and organisations one clear platform to plan, launch, run and grow viable businesses.`,
   },
   {
     key: "home.mission",
@@ -36,14 +36,14 @@ export const defaultCmsDefinitions: readonly CmsBlockDefinition[] = [
     section: "Home",
     label: "Meet the Team — Paragraph 1",
     defaultValue:
-      "Euralia founded Shisanya Global Solutions Limited to help people turn business ideas into viable operations. From Nairobi, she leads an integrated practice with a Kenyan base and an outlook that spans African, diaspora and international markets.",
+      "Euralia founded Shisanya Global Solutions Limited to help turn promising ideas into working, well-run businesses. From Nairobi, she leads a practical team serving Kenyan, East African, diaspora and international clients.",
   },
   {
     key: "home.team.bio2",
     section: "Home",
     label: "Meet the Team — Paragraph 2",
     defaultValue:
-      "Her approach starts with the realities of each organisation. For an entrepreneur, that might mean giving structure to a first venture or blueprint. For an established team, it might mean finding where work stalls and coordinating the operational foundation to move it forward.",
+      "Every engagement starts with what is really happening on the ground. For a new founder, that means turning an idea into a structured launch plan. For an established team, it means fixing bottlenecks and putting reliable systems in place.",
   },
   {
     key: "division.advisory.intro",

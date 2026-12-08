@@ -2,6 +2,7 @@ import { dispatchCrmWebhook } from "../../../../lib/crm-webhook";
 import { db } from "../../../../lib/db";
 import { ensureDatabaseTables } from "../../../../lib/db/ensure-tables";
 import { marketplaceRequests } from "../../../../lib/db/schema";
+import { checkRateLimit } from "../../../../lib/rate-limit";
 
 const validRequestTypes = new Set([
   "nda_access",
@@ -15,6 +16,13 @@ export async function POST(request: Request) {
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
   if ((origin && (!host || new URL(origin).host !== host)) || !request.headers.get("content-type")?.startsWith("application/json")) {
     return Response.json({ error: "Please submit requests from this site." }, { status: 403 });
+  }
+  const limit = checkRateLimit(request, "marketplace-requests", 6, 10 * 60 * 1000);
+  if (!limit.allowed) {
+    return Response.json(
+      { error: "Too many access requests in a short period. Please wait a few minutes and try again." },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
+    );
   }
   if (Number(request.headers.get("content-length") || 0) > 20000) {
     return Response.json({ error: "Please shorten your request." }, { status: 413 });

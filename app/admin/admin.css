@@ -86,6 +86,13 @@
 
 .admin-auth{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--night)}
 .admin-auth-card{display:flex;flex-direction:column;gap:14px;width:100%;max-width:420px;padding:36px 32px;border-radius:24px;background:var(--paper)}
+.admin-setup-card{max-width:580px;gap:16px}
+.admin-setup-list{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px}
+.admin-setup-list li{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;display:grid;gap:4px}
+.admin-setup-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.admin-setup-row code{font-weight:700;font-size:.88rem;color:var(--ink)}
+.admin-setup-steps{margin:2px 0 4px;padding-left:20px;display:grid;gap:8px;font-size:.9rem;color:var(--body);line-height:1.55}
+.admin-setup-steps code{font-size:.85em;padding:1px 5px;border-radius:5px;background:#e3c78c33;color:var(--ink)}
 .admin-auth-card .admin-brand{color:var(--ink);margin-bottom:8px}
 .admin-form{display:flex;flex-direction:column;gap:14px;margin-top:8px}
 .admin-form label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;font-weight:600}

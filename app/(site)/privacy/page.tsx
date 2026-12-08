@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Privacy & Data-Handling Policy · Shisanya Global Solutions Limited",
   description:
     "How Shisanya Global Solutions Limited collects, protects, retains and handles personal and commercial enquiry data under Kenya's Data Protection Act, 2019.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
@@ -140,11 +141,15 @@ export default function PrivacyPage() {
               <li>Lodge a complaint with the Office of the Data Protection Commissioner (ODPC) in Kenya if you believe your data rights have been infringed.</li>
             </ul>
             <p>
-              To exercise any of these rights or raise a privacy question, please contact SGS via{" "}
-              <Link href="/#enquiry" className="text-link">
-                our enquiry form
-              </Link>{" "}
-              referencing &ldquo;Data Protection Request&rdquo;, or review our{" "}
+              To exercise any of these rights or raise a privacy question, please submit a request
+              via{" "}
+              <Link
+                href="/?focus=Data+Protection+%26+Privacy+Request#enquiry"
+                className="text-link"
+              >
+                our Data Protection Request form
+              </Link>
+              , or review our{" "}
               <Link href="/terms" className="text-link">
                 Terms of Use &amp; Commercial Disclosures
               </Link>

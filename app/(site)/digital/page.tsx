@@ -10,6 +10,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: division.seoTitle,
   description: division.seoDescription,
+  alternates: { canonical: `/${division.slug}` },
 };
 
 export default async function DigitalPage() {

@@ -15,43 +15,67 @@ import {
 } from "../../../lib/venture-studio";
 
 export const metadata: Metadata = {
-  title: "SGS Venture Studio · Intellectual Property Commercialization & Enterprise Blueprints",
+  title: "SGS Venture Studio · Enterprise Blueprints & IP Licensing",
   description:
-    "Conceptualize, validate, protect, commercialize and execute research-backed SGS Enterprise Blueprints, licensing structures and investor readiness materials.",
+    "Research-backed SGS Enterprise Blueprints, investor readiness packages and practical IP licensing across Kenya, Africa and global diaspora markets.",
+  alternates: { canonical: "/venture-studio" },
+};
+
+const ventureStudioSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "SGS Venture Studio — Shisanya Global Solutions Limited",
+  serviceType: "Enterprise Blueprint Development & IP Commercialization",
+  description:
+    "Research-backed enterprise blueprints, feasibility packages, investor pitch materials and licensing pathways.",
+  url: "https://sgsglobal.vercel.app/venture-studio",
+  provider: {
+    "@type": "Organization",
+    name: "Shisanya Global Solutions Limited",
+    url: "https://sgsglobal.vercel.app",
+  },
+  areaServed: ["Kenya", "East Africa", "Africa", "Global Diaspora"],
 };
 
 export default function VentureStudioPage() {
   return (
     <main id="main">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ventureStudioSchema) }}
+      />
       {/* Hero */}
       <section className="hero sub-hero" aria-labelledby="studio-headline">
         <div className="hero-light" aria-hidden="true" />
         <div className="wrap sub-hero-grid">
           <div className="sub-hero-intro">
             <div className="hero-kicker">
-              <span /> Division 05 <i /> Intellectual property commercialization
+              <span /> Division 05 <i /> Enterprise Blueprints &amp; IP Licensing
             </div>
             <h1 id="studio-headline">
               SGS Venture Studio.
               <br />
-              <em>Conceptualize. Validate. Protect. Commercialize. Execute.</em>
+              <em>Research. Validate. Protect. Launch.</em>
             </h1>
             <p className="hero-copy">
-              The research, venture creation and intellectual property commercialization division of
-              Shisanya Global Solutions Limited. We identify commercially viable opportunities
-              across African and international markets and transform them into research-backed,
-              implementation-ready enterprise blueprints.
+              We turn promising market opportunities into clear, research-backed business
+              blueprints—complete with startup budgets, operating workflows, compliance steps and
+              licensing terms ready for launch.
             </p>
             <div className="hero-actions">
-              <Link className="btn gold" href="/exchange">
-                <Icon name="exchange" />
-                Explore Opportunity Exchange
-              </Link>
+              <a
+                className="btn gold"
+                href="/assets/SGS-Sample-Enterprise-Blueprint.pdf"
+                download="SGS-Sample-Enterprise-Blueprint.pdf"
+              >
+                <Icon name="studio" />
+                Download sample blueprint (PDF)
+              </a>
               <Link
                 className="btn ghost"
-                href="/?focus=SGS+Venture+Studio+%26+Blueprints#enquiry"
+                href="/book?division=05+SGS+Venture+Studio"
               >
-                Commission or enquire
+                Book a blueprint review
               </Link>
             </div>
           </div>
@@ -83,8 +107,8 @@ export default function VentureStudioPage() {
                   <dd>6 intelligence lenses · 8-factor index</dd>
                 </div>
               </dl>
-              <a href="#pricing" className="text-link text-link-gold">
-                View indicative engagement tiers
+              <a href="#sample-blueprint" className="text-link text-link-gold">
+                Preview the free sample blueprint
               </a>
             </div>
           </aside>
@@ -100,13 +124,13 @@ export default function VentureStudioPage() {
                 <i /> Who we serve
               </p>
               <h2 id="serve-heading">
-                Five client pathways to <em>enterprise creation.</em>
+                Five clear routes to <em>launching a venture.</em>
               </h2>
             </div>
             <p className="section-lead">
-              Whether you bring capital, an early concept, operational ambition or an established
-              company ready to expand, SGS Venture Studio provides a structured route from
-              opportunity to execution.
+              Whether you have capital ready to deploy, an early business idea or an existing
+              company expanding into a new market, we give you a practical path from concept to
+              launch.
             </p>
           </div>
 
@@ -139,9 +163,9 @@ export default function VentureStudioPage() {
               </h2>
             </div>
             <p className="section-lead">
-              Ideas alone are abundant; execution-ready commercial architecture is rare. Every
-              concept developed by SGS Venture Studio follows a standardized ten-component
-              specification giving founders and investors a substantial head start toward launch.
+              Ideas are common; launch-ready plans are rare. Every Venture Studio blueprint covers
+              ten practical components so founders and investors know what to build, what it costs
+              and how to start.
             </p>
           </div>
 
@@ -155,15 +179,73 @@ export default function VentureStudioPage() {
             ))}
           </div>
 
+          <div className="sample-blueprint-showcase" id="sample-blueprint">
+            <div className="sample-blueprint-copy">
+              <p className="eyebrow eyebrow-gold">
+                <i /> Free product demonstration · 4-page PDF
+              </p>
+              <h3>See a real SGS Enterprise Blueprint before you buy.</h3>
+              <p>
+                Download our redacted public sample for{" "}
+                <strong>AI-Powered Property Management (East Africa Edition)</strong>. Inspect the
+                exact 10-part table of contents, customer segment analysis, illustrative startup
+                capital schedule, Kenyan compliance checklist and 30/60/90-day rollout plan.
+              </p>
+              <ul className="sample-highlights">
+                <li>4-page branded executive PDF (178 KB)</li>
+                <li>Shows what is validated vs. what requires NDA access</li>
+                <li>Zero registration required to inspect the sample</li>
+              </ul>
+              <div className="hero-actions">
+                <a
+                  href="/assets/SGS-Sample-Enterprise-Blueprint.pdf"
+                  download="SGS-Sample-Enterprise-Blueprint.pdf"
+                  className="btn gold"
+                >
+                  Download Sample Blueprint (PDF)
+                </a>
+                <a
+                  href="/assets/SGS-Sample-Enterprise-Blueprint.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn ghost"
+                >
+                  Open PDF in new tab
+                </a>
+              </div>
+            </div>
+            <div className="sample-blueprint-preview" aria-label="Sample blueprint pages included">
+              <span className="sample-doc-tag">Sample Edition · Public Preview</span>
+              <h4>Inside the 4-Page Sample</h4>
+              <ol>
+                <li>
+                  <strong>Page 1 · Cover &amp; 10-Part Index</strong>
+                  <span>Full deliverables checklist comparing public preview vs. NDA package</span>
+                </li>
+                <li>
+                  <strong>Page 2 · Market &amp; Digital Stack</strong>
+                  <span>Diaspora &amp; urban landlord segments plus M-Pesa/AI workflow overview</span>
+                </li>
+                <li>
+                  <strong>Page 3 · Startup Capital &amp; Compliance</strong>
+                  <span>Lean vs. full-stack budget table (KSh 500K–1.5M) &amp; Kenyan checklist</span>
+                </li>
+                <li>
+                  <strong>Page 4 · 30/60/90-Day Rollout &amp; Licensing</strong>
+                  <span>Pilot launch milestones, validation disclosures &amp; licensing options</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
           <div className="disclosure-callout" role="note">
             <Icon name="info" />
             <div>
               <strong>Transparent validation disclosure</strong>
               <p>
-                Every SGS Enterprise Blueprint explicitly distinguishes what has been validated
-                through market evidence, what remains hypothetical or assumption-based, and what
-                additional primary research, licensing or startup capital is required before
-                commercial rollout.
+                Every SGS Enterprise Blueprint clearly separates what has been checked against
+                market evidence, what remains an estimate, and what extra research, permits or
+                startup capital are needed before launch.
               </p>
             </div>
           </div>
@@ -503,10 +585,10 @@ export default function VentureStudioPage() {
             </div>
             <div className="hero-actions">
               <Link
-                href="/?focus=SGS+Venture+Studio+%26+Blueprints#enquiry"
+                href="/book?division=05+SGS+Venture+Studio"
                 className="btn gold"
               >
-                Start a Venture Studio enquiry
+                Book a Venture Studio consultation
               </Link>
               <Link href="/exchange" className="btn-outline">
                 Browse Opportunity Exchange
