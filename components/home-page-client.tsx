@@ -55,7 +55,7 @@ const lifecycleLenses: readonly {
   { id: "scale", label: "Acquire & expand", divisions: ["04", "06", "07"] },
 ];
 
-export function HomePageClient() {
+export function HomePageClient({ cms }: { cms?: Record<string, string> } = {}) {
   const [activeService, setActiveService] = useState<number | null>(0);
   const [lifecycle, setLifecycle] = useState<LifecycleFilter>("all");
   const [focus, setFocus] = useState(defaultFocus);
@@ -160,9 +160,8 @@ export function HomePageClient() {
             </h1>
             <p className="hero-subtitle">{corporateIdentity.positioning}</p>
             <p className="hero-copy">
-              Headquartered in Nairobi, {corporateIdentity.legalName} provides an integrated
-              commercial ecosystem through which entrepreneurs, investors and organisations
-              conceptualize, establish, operate and scale viable enterprises.
+              {cms?.["home.hero.copy"] ||
+                `Headquartered in Nairobi, ${corporateIdentity.legalName} provides an integrated commercial ecosystem through which entrepreneurs, investors and organisations conceptualize, establish, operate and scale viable enterprises.`}
             </p>
             <div className="hero-actions">
               <AdvisoryFinder onSelectFocus={focusEnquiry} />
@@ -217,12 +216,12 @@ export function HomePageClient() {
         </div>
 
         <nav className="wrap cap-strip" aria-label="Explore SGS flagship pillars">
-          <a href="#services" onClick={() => setActiveService(0)}>
+          <Link href="/advisory">
             <span className="dock-icon">
               <Icon name="Strategy" />
             </span>
             <span>SGS Advisory</span>
-          </a>
+          </Link>
           <Link href="/venture-studio">
             <span className="dock-icon">
               <Icon name="studio" />
@@ -235,12 +234,12 @@ export function HomePageClient() {
             </span>
             <span>Opportunity Exchange</span>
           </Link>
-          <a href="#ecosystem">
+          <Link href="/operations">
             <span className="dock-icon">
               <Icon name="Operations" />
             </span>
             <span>Operations &amp; Digital</span>
-          </a>
+          </Link>
         </nav>
       </section>
 
@@ -267,13 +266,13 @@ export function HomePageClient() {
               <p className="eyebrow">
                 <i /> Mission
               </p>
-              <p>{corporateIdentity.mission}</p>
+              <p>{cms?.["home.mission"] || corporateIdentity.mission}</p>
             </article>
             <article className="purpose-card">
               <p className="eyebrow">
                 <i /> Vision
               </p>
-              <p>{corporateIdentity.vision}</p>
+              <p>{cms?.["home.vision"] || corporateIdentity.vision}</p>
             </article>
           </div>
 
@@ -472,15 +471,12 @@ export function HomePageClient() {
               <span>Nairobi, Kenya</span>
             </div>
             <p>
-              Euralia founded Shisanya Global Solutions Limited to help people turn business ideas
-              into viable operations. From Nairobi, she leads an integrated practice with a Kenyan
-              base and an outlook that spans African, diaspora and international markets.
+              {cms?.["home.team.bio1"] ||
+                "Euralia founded Shisanya Global Solutions Limited to help people turn business ideas into viable operations. From Nairobi, she leads an integrated practice with a Kenyan base and an outlook that spans African, diaspora and international markets."}
             </p>
             <p>
-              Her approach starts with the realities of each organisation. For an entrepreneur, that
-              might mean giving structure to a first venture or blueprint. For an established team,
-              it might mean finding where work stalls and coordinating the operational foundation to
-              move it forward.
+              {cms?.["home.team.bio2"] ||
+                "Her approach starts with the realities of each organisation. For an entrepreneur, that might mean giving structure to a first venture or blueprint. For an established team, it might mean finding where work stalls and coordinating the operational foundation to move it forward."}
             </p>
             <a href="#enquiry" className="text-link">
               Start a conversation with SGS
@@ -505,6 +501,11 @@ export function HomePageClient() {
             </p>
             <div className="enquiry-location">
               <Icon name="pin" /> Nairobi, Kenya · Serving Africa &amp; Global Markets
+            </div>
+            <div className="enquiry-book-link">
+              <Link href="/book" className="text-link text-link-gold">
+                Prefer a scheduled call? Book a consultation slot
+              </Link>
             </div>
           </div>
 
@@ -591,7 +592,13 @@ export function HomePageClient() {
                 </label>
                 <label className="consent">
                   <input type="checkbox" required name="consent" />
-                  <span>I agree that SGS can use these details to respond to my enquiry.</span>
+                  <span>
+                    I agree that SGS can use these details to respond to my enquiry under our{" "}
+                    <Link href="/privacy" className="inline-legal-link-dark">
+                      Privacy &amp; Data-Handling Policy
+                    </Link>
+                    .
+                  </span>
                 </label>
                 {notice && (
                   <p role="alert" className="error">

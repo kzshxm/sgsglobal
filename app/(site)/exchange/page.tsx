@@ -3,14 +3,21 @@ import Link from "next/link";
 import { ExchangeMarketplace } from "../../../components/exchange-marketplace";
 import { Icon } from "../../../components/icons";
 import { marketplaceAccessLevels, maturityStages } from "../../../lib/exchange";
+import { getPublishedMarketplaceListings } from "../../../lib/marketplace-data";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "SGS Opportunity Exchange · Curated Enterprise Concepts & Blueprints",
   description:
-    "Explore the SGS Opportunity Exchange marketplace prototype featuring illustrative enterprise concepts across technology, services, agriculture, hospitality and energy.",
+    "Explore the SGS Opportunity Exchange featuring structured enterprise concepts across technology, services, agriculture, hospitality and energy with verified NDA access and blueprint acquisition.",
 };
 
-export default function ExchangePage() {
+export default async function ExchangePage() {
+  const listings = await getPublishedMarketplaceListings();
+  const hasPrototypeListings = listings.some((item) => item.isPrototype);
+  const checkoutUrl = process.env.NEXT_PUBLIC_PAYMENT_CHECKOUT_URL?.trim() || undefined;
+
   return (
     <main id="main">
       {/* Hero */}
@@ -31,14 +38,17 @@ export default function ExchangePage() {
               across East Africa, Pan-Africa and international diaspora corridors. Each listing
               balances commercial clarity with disciplined intellectual property confidentiality.
             </p>
-            <div className="prototype-notice" role="note">
-              <Icon name="info" />
-              <p>
-                <strong>Illustrative marketplace prototype:</strong> The concepts showcased below
-                demonstrate the SGS Opportunity Exchange format and are not live validated
-                businesses or active investment offerings.
-              </p>
-            </div>
+            {hasPrototypeListings && (
+              <div className="prototype-notice" role="note">
+                <Icon name="info" />
+                <p>
+                  <strong>Marketplace preview &amp; buyer verification:</strong> Listings marked as
+                  illustrative prototypes demonstrate the SGS Opportunity Exchange format and are
+                  not live investment offerings. Use any concept card below to request verified NDA
+                  access or commission a blueprint.
+                </p>
+              </div>
+            )}
           </div>
 
           <aside className="studio-hero-card" aria-label="Exchange highlights">
@@ -64,23 +74,20 @@ export default function ExchangePage() {
                   <dd>5 clear venture maturity classifications</dd>
                 </div>
                 <div>
-                  <dt>Full ecosystem backing</dt>
-                  <dd>Optional launch &amp; managed operations</dd>
+                  <dt>Direct acquisition path</dt>
+                  <dd>Blueprint licensing or turnkey launch</dd>
                 </div>
               </dl>
-              <Link
-                href="/?focus=SGS+Opportunity+Exchange+Access#enquiry"
-                className="text-link text-link-gold"
-              >
-                Request prospective buyer access
+              <Link href="/book?division=04+SGS+Exchange" className="text-link text-link-gold">
+                Book an Exchange buyer briefing
               </Link>
             </div>
           </aside>
         </div>
       </section>
 
-      {/* Interactive Concept Marketplace */}
-      <ExchangeMarketplace />
+      {/* Interactive Live/Persisted Concept Marketplace */}
+      <ExchangeMarketplace concepts={listings} checkoutUrl={checkoutUrl} />
 
       {/* Marketplace Access Levels */}
       <section className="approach" id="access-levels" aria-labelledby="access-heading">
@@ -155,16 +162,13 @@ export default function ExchangePage() {
               Seeking a specific sector or <em>packaging a concept?</em>
             </h2>
             <p>
-              Register your interest as a prospective operator or engage SGS Venture Studio to
+              Book a buyer briefing, register your sector interest or engage SGS Venture Studio to
               develop a bespoke blueprint aligned with your capital and target geography.
             </p>
           </div>
           <div className="hero-actions">
-            <Link
-              href="/?focus=SGS+Opportunity+Exchange+Access#enquiry"
-              className="btn gold"
-            >
-              Register Exchange interest
+            <Link href="/book?division=04+SGS+Exchange" className="btn gold">
+              Book a buyer briefing
             </Link>
             <Link href="/venture-studio" className="btn ghost">
               Explore Venture Studio

@@ -29,8 +29,8 @@ export const divisions: readonly Division[] = [
     summary:
       "Business consulting, market research, market entry, corporate establishment, compliance coordination, management consulting, business recovery and strategic development.",
     role: "Strategic diagnosis, structure and market readiness",
-    href: "/#services",
-    cta: "Explore advisory",
+    href: "/advisory",
+    cta: "Explore SGS Advisory",
   },
   {
     number: "02",
@@ -38,8 +38,8 @@ export const divisions: readonly Division[] = [
     summary:
       "Outsourced business management, executive deployment, human resources, staffing, procurement, administrative support and managed operational services.",
     role: "Implementation and ongoing enterprise management",
-    href: "/?focus=Operations+%26+Digital+Systems#enquiry",
-    cta: "Discuss operations",
+    href: "/operations",
+    cta: "Explore SGS Operations",
   },
   {
     number: "03",
@@ -47,8 +47,8 @@ export const divisions: readonly Division[] = [
     summary:
       "Website development, software engineering, artificial intelligence, automation, digital marketing, branding, hosting and technology systems.",
     role: "Technology, brand and digital systems",
-    href: "/?focus=Operations+%26+Digital+Systems#enquiry",
-    cta: "Discuss digital",
+    href: "/digital",
+    cta: "Explore SGS Digital",
   },
   {
     number: "04",
@@ -76,8 +76,8 @@ export const divisions: readonly Division[] = [
     summary:
       "Enterprise acquisitions, business restoration, restructuring, strategic ownership, joint ventures and commercial exits through appropriate legal and investment structures.",
     role: "Enterprise acquisition, restoration and ownership",
-    href: "/?focus=Growth#enquiry",
-    cta: "Discuss ventures",
+    href: "/ventures",
+    cta: "Explore SGS Ventures",
   },
   {
     number: "07",
@@ -85,8 +85,8 @@ export const divisions: readonly Division[] = [
     summary:
       "Cross-border partnerships, diaspora commercial engagement, international business development and regional market expansion.",
     role: "International corridors and diaspora commerce",
-    href: "/?focus=Growth#enquiry",
-    cta: "Connect globally",
+    href: "/global-network",
+    cta: "Explore Global Network",
   },
 ];
 

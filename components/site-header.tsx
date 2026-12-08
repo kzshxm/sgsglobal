@@ -101,9 +101,9 @@ export function SiteHeader() {
             Overview
           </Link>
           <Link
-            href="/#services"
+            href="/advisory"
             onClick={closeMenu}
-            aria-current={isHome && section === "services" ? "location" : undefined}
+            aria-current={pathname === "/advisory" ? "page" : undefined}
           >
             Advisory
           </Link>
@@ -129,12 +129,12 @@ export function SiteHeader() {
             Meet the Team
           </Link>
           <Link
-            href="/#enquiry"
+            href="/book"
             onClick={closeMenu}
-            aria-current={isHome && section === "enquiry" ? "location" : undefined}
+            aria-current={pathname === "/book" ? "page" : undefined}
             className="nav-contact"
           >
-            Start a conversation
+            Book a consultation
           </Link>
         </nav>
 
