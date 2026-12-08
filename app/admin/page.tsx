@@ -21,6 +21,7 @@ import {
   type EnquiryStatus,
 } from "../../lib/db/schema";
 import { getAllMarketplaceListingsAdmin } from "../../lib/marketplace-data";
+import { isEmailConfigured } from "../../lib/email";
 import { focusOptions } from "../../lib/services";
 
 export const dynamic = "force-dynamic";
@@ -86,6 +87,7 @@ export default async function AdminPage({
     ]);
 
   const webhookConfigured = Boolean(process.env.CRM_WEBHOOK_URL?.trim());
+  const emailConfigured = isEmailConfigured();
 
   let enquiryRows: {
     id: string;
@@ -333,7 +335,10 @@ export default async function AdminPage({
                 <h1>Consultation Bookings</h1>
                 <p className="admin-muted">
                   Manage scheduled discovery calls, Venture Studio reviews and Opportunity Exchange
-                  buyer briefings.
+                  buyer briefings.{" · "}
+                  {emailConfigured
+                    ? "Automated confirmation emails & .ics calendar invites active (Resend)"
+                    : "Set RESEND_API_KEY in Vercel Environment Variables to auto-send confirmation emails & calendar invites"}
                 </p>
               </div>
               <a href="/api/admin/export?type=appointments" className="admin-button admin-button-secondary">

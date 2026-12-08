@@ -2,6 +2,7 @@ import { dispatchCrmWebhook } from "../../../../lib/crm-webhook";
 import { db } from "../../../../lib/db";
 import { ensureDatabaseTables } from "../../../../lib/db/ensure-tables";
 import { marketplaceRequests } from "../../../../lib/db/schema";
+import { sendMarketplaceRequestEmails } from "../../../../lib/email";
 import { checkRateLimit } from "../../../../lib/rate-limit";
 
 const validRequestTypes = new Set([
@@ -88,19 +89,29 @@ export async function POST(request: Request) {
       })
       .onConflictDoNothing();
 
-    void dispatchCrmWebhook("marketplace.request_created", {
-      id,
-      listingId,
-      listingTitle,
-      requestType,
-      name,
-      email,
-      organisation,
-      ndaAccepted,
-      notes,
-    });
+    const [emailResult] = await Promise.all([
+      sendMarketplaceRequestEmails({
+        listingTitle,
+        requestType,
+        name,
+        email,
+        organisation,
+        notes,
+      }),
+      dispatchCrmWebhook("marketplace.request_created", {
+        id,
+        listingId,
+        listingTitle,
+        requestType,
+        name,
+        email,
+        organisation,
+        ndaAccepted,
+        notes,
+      }),
+    ]);
 
-    return Response.json({ received: true }, { status: 201 });
+    return Response.json({ received: true, emailSent: emailResult.clientSent }, { status: 201 });
   } catch (error) {
     console.error("Marketplace request insert failed", error);
     return Response.json(

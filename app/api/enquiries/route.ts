@@ -2,6 +2,7 @@ import { dispatchCrmWebhook } from "../../../lib/crm-webhook";
 import { db } from "../../../lib/db";
 import { ensureDatabaseTables } from "../../../lib/db/ensure-tables";
 import { enquiries } from "../../../lib/db/schema";
+import { sendEnquiryEmails } from "../../../lib/email";
 import { checkRateLimit } from "../../../lib/rate-limit";
 import { focusOptions } from "../../../lib/services";
 
@@ -65,8 +66,11 @@ export async function POST(request: Request) {
       .insert(enquiries)
       .values({ id, name, email, organisation, focus, message, status: "new", notes: "" })
       .onConflictDoNothing();
-    void dispatchCrmWebhook("enquiry.created", { id, name, email, organisation, focus, message });
-    return Response.json({ received: true }, { status: 201 });
+    const [emailResult] = await Promise.all([
+      sendEnquiryEmails({ name, email, organisation, focus, message }),
+      dispatchCrmWebhook("enquiry.created", { id, name, email, organisation, focus, message }),
+    ]);
+    return Response.json({ received: true, emailSent: emailResult.clientSent }, { status: 201 });
   } catch (error) {
     console.error("Enquiry insert failed", error);
     return Response.json(

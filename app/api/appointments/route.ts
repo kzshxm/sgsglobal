@@ -2,6 +2,7 @@ import { dispatchCrmWebhook } from "../../../lib/crm-webhook";
 import { db } from "../../../lib/db";
 import { ensureDatabaseTables } from "../../../lib/db/ensure-tables";
 import { appointments } from "../../../lib/db/schema";
+import { sendAppointmentEmails } from "../../../lib/email";
 import { checkRateLimit } from "../../../lib/rate-limit";
 
 const validDivisions = new Set([
@@ -56,7 +57,9 @@ export async function POST(request: Request) {
   const input = body as Record<string, unknown>;
   const field = (key: string) => (typeof input[key] === "string" ? input[key].trim() : "");
 
-  if (field("website")) return Response.json({ booked: true });
+  if (field("company_fax_hp") || field("website")) {
+    return Response.json({ booked: true, emailSent: false });
+  }
 
   const id = field("id");
   const name = field("name");
@@ -110,21 +113,43 @@ export async function POST(request: Request) {
       })
       .onConflictDoNothing();
 
-    void dispatchCrmWebhook("appointment.booked", {
-      id,
-      name,
-      email,
-      phone,
-      organisation,
-      division,
-      consultationType,
-      preferredDate,
-      preferredSlot,
-      format,
-      notes,
-    });
+    const [emailResult] = await Promise.all([
+      sendAppointmentEmails({
+        id,
+        name,
+        email,
+        phone,
+        organisation,
+        division,
+        consultationType,
+        preferredDate,
+        preferredSlot,
+        format,
+        notes,
+      }),
+      dispatchCrmWebhook("appointment.booked", {
+        id,
+        name,
+        email,
+        phone,
+        organisation,
+        division,
+        consultationType,
+        preferredDate,
+        preferredSlot,
+        format,
+        notes,
+      }),
+    ]);
 
-    return Response.json({ booked: true }, { status: 201 });
+    return Response.json(
+      {
+        booked: true,
+        emailSent: emailResult.clientSent,
+        adminNotified: emailResult.adminSent,
+      },
+      { status: 201 },
+    );
   } catch (error) {
     console.error("Appointment insert failed", error);
     return Response.json(
