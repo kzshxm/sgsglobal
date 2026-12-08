@@ -176,12 +176,12 @@ export function HomePageClient() {
               }}
               onPointerLeave={(e) => e.currentTarget.style.removeProperty("--shine")}
             >
-              <div className="company-logo-well">
+              <div className="company-photo-frame">
                 <img
-                  src="/assets/sgs-company-logo.png"
-                  alt="Shisanya Global Solutions Limited official emblem"
+                  src="/assets/sgs-company-hero.jpg"
+                  alt="Shisanya Global Solutions Limited over the Nairobi skyline"
                   width={1024}
-                  height={512}
+                  height={537}
                   fetchPriority="high"
                 />
               </div>
