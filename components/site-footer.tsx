@@ -24,7 +24,7 @@ export function SiteFooter() {
             <Link href="/#services">Advisory</Link>
             <Link href="/venture-studio">Venture Studio</Link>
             <Link href="/exchange">Opportunity Exchange</Link>
-            <Link href="/#founder">Meet Euralia</Link>
+            <Link href="/#founder">Meet the Team</Link>
             <Link href="/#enquiry">Enquire</Link>
           </nav>
         </div>

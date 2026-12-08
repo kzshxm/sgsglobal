@@ -42,8 +42,22 @@ function EnquiryQuerySync({
   return null;
 }
 
+type LifecycleFilter = "all" | "create" | "operate" | "scale";
+
+const lifecycleLenses: readonly {
+  id: LifecycleFilter;
+  label: string;
+  divisions: readonly string[];
+}[] = [
+  { id: "all", label: "All divisions", divisions: ["01", "02", "03", "04", "05", "06", "07"] },
+  { id: "create", label: "Create & package", divisions: ["01", "04", "05"] },
+  { id: "operate", label: "Build & operate", divisions: ["02", "03"] },
+  { id: "scale", label: "Acquire & expand", divisions: ["04", "06", "07"] },
+];
+
 export function HomePageClient() {
   const [activeService, setActiveService] = useState<number | null>(0);
+  const [lifecycle, setLifecycle] = useState<LifecycleFilter>("all");
   const [focus, setFocus] = useState(defaultFocus);
   const [message, setMessage] = useState("");
   const [selectedConcept, setSelectedConcept] = useState<string | null>(null);
@@ -263,25 +277,52 @@ export function HomePageClient() {
             </article>
           </div>
 
+          <div className="lifecycle-bar" role="group" aria-label="Filter divisions by enterprise lifecycle stage">
+            <span className="lifecycle-label">Explore by stage</span>
+            <div className="filter-pills">
+              {lifecycleLenses.map((lens) => {
+                const active = lifecycle === lens.id;
+                return (
+                  <button
+                    key={lens.id}
+                    type="button"
+                    className={active ? "filter-pill is-active" : "filter-pill"}
+                    aria-pressed={active}
+                    onClick={() => setLifecycle(lens.id)}
+                  >
+                    <span>{lens.label}</span>
+                    <small>{lens.divisions.length}</small>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="division-grid">
-            {divisions.map((division) => (
-              <article
-                key={division.number}
-                className={division.featured ? "division-card is-featured" : "division-card"}
-              >
-                <div className="division-top">
-                  <span className="division-num">{division.number}</span>
-                  <span className="division-role">{division.role}</span>
-                </div>
-                <h3>{division.name}</h3>
-                <p>{division.summary}</p>
-                <div className="division-action">
-                  <Link href={division.href} className="text-link">
-                    {division.cta}
-                  </Link>
-                </div>
-              </article>
-            ))}
+            {divisions
+              .filter((division) => {
+                if (lifecycle === "all") return true;
+                const activeLens = lifecycleLenses.find((l) => l.id === lifecycle);
+                return activeLens ? activeLens.divisions.includes(division.number) : true;
+              })
+              .map((division) => (
+                <article
+                  key={division.number}
+                  className={division.featured ? "division-card is-featured" : "division-card"}
+                >
+                  <div className="division-top">
+                    <span className="division-num">{division.number}</span>
+                    <span className="division-role">{division.role}</span>
+                  </div>
+                  <h3>{division.name}</h3>
+                  <p>{division.summary}</p>
+                  <div className="division-action">
+                    <Link href={division.href} className="text-link">
+                      {division.cta}
+                    </Link>
+                  </div>
+                </article>
+              ))}
           </div>
 
           <div className="infra-strip" aria-label="SGS Shared Corporate Infrastructure">
@@ -401,7 +442,6 @@ export function HomePageClient() {
                 alt="Euralia Shisanya, founder of Shisanya Global Solutions Limited"
                 width={958}
                 height={962}
-                loading="lazy"
               />
               <figcaption>
                 <div>
@@ -420,11 +460,12 @@ export function HomePageClient() {
           </div>
           <div className="founder-copy">
             <p className="eyebrow">
-              <i /> Meet the founder
+              <i /> Leadership
             </p>
             <h2>
-              Euralia <em>Shisanya.</em>
+              Meet the <em>Team.</em>
             </h2>
+            <h3 className="founder-name">Euralia Shisanya</h3>
             <p className="founder-role">Founder &amp; Managing Director</p>
             <div className="founder-location-pill">
               <Icon name="pin" />
