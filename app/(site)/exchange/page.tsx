@@ -27,7 +27,7 @@ const exchangeSchema = {
     name: "Shisanya Global Solutions Limited",
     url: "https://sgsglobal.vercel.app",
   },
-  areaServed: ["Kenya", "East Africa", "Africa", "Global Diaspora"],
+  areaServed: ["East Africa", "Pan-Africa", "African Diaspora", "Caribbean", "Global"],
 };
 
 export default async function ExchangePage() {
@@ -55,9 +55,9 @@ export default async function ExchangePage() {
               <em>Discover your next enterprise.</em>
             </h1>
             <p className="hero-copy">
-              Browse structured business concepts across East Africa, Pan-Africa and diaspora
-              markets. Public listings show key commercial details upfront, while full research and
-              financial models stay protected under NDA.
+              Browse structured business concepts across East Africa, Pan-Africa, the African
+              diaspora, the Caribbean and global markets. Public listings show key commercial
+              details upfront, while full research and financial models stay protected under NDA.
             </p>
             <div className="hero-actions">
               <Link href="/book?division=04+SGS+Exchange" className="btn gold">

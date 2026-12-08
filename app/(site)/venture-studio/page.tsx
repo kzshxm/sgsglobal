@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: "SGS Venture Studio · Enterprise Blueprints & IP Licensing",
   description:
-    "Research-backed SGS Enterprise Blueprints, investor readiness packages and practical IP licensing across Kenya, Africa and global diaspora markets.",
+    "Research-backed SGS Enterprise Blueprints, investor readiness packages and practical IP licensing across East Africa, Pan-Africa, the African Diaspora, the Caribbean and global markets.",
   alternates: { canonical: "/venture-studio" },
 };
 
@@ -34,7 +34,7 @@ const ventureStudioSchema = {
     name: "Shisanya Global Solutions Limited",
     url: "https://sgsglobal.vercel.app",
   },
-  areaServed: ["Kenya", "East Africa", "Africa", "Global Diaspora"],
+  areaServed: ["East Africa", "Pan-Africa", "African Diaspora", "Caribbean", "Global"],
 };
 
 export default function VentureStudioPage() {

@@ -22,7 +22,7 @@ export function DivisionPageView({
       name: "Shisanya Global Solutions Limited",
       url: "https://sgsglobal.vercel.app",
     },
-    areaServed: ["Kenya", "East Africa", "Africa", "Global Diaspora"],
+    areaServed: ["East Africa", "Pan-Africa", "African Diaspora", "Caribbean", "Global"],
   };
 
   return (
@@ -132,8 +132,8 @@ export function DivisionPageView({
               Built for decisive <em>owners and teams.</em>
             </h2>
             <p className="section-lead">
-              {division.name} supports clients across Kenya, East Africa, Pan-Africa and the global
-              diaspora at key commercial inflection points:
+              {division.name} supports clients across East Africa, Pan-Africa, the African diaspora,
+              the Caribbean and global markets at key commercial inflection points:
             </p>
             <ul className="check-list">
               {division.idealClients.map((client) => (

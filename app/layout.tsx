@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Shisanya Global Solutions Limited",
     description:
-      "Your Vision. Our Infrastructure. Global Possibilities. Integrated enterprise development across Kenya, East Africa, Pan-Africa and the diaspora.",
+      "Your Vision. Our Infrastructure. Global Possibilities. Integrated enterprise development across East Africa, Pan-Africa, the African Diaspora, the Caribbean and global markets.",
     images: ["/assets/sgs-company-hero.jpg"],
   },
 };
@@ -51,7 +51,7 @@ const structuredDataGraph = {
         addressLocality: "Nairobi",
         addressCountry: "KE",
       },
-      areaServed: ["Kenya", "East Africa", "Africa", "Global Diaspora"],
+      areaServed: ["East Africa", "Pan-Africa", "African Diaspora", "Caribbean", "Global"],
     },
     {
       "@type": "WebSite",

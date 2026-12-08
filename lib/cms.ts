@@ -36,7 +36,7 @@ export const defaultCmsDefinitions: readonly CmsBlockDefinition[] = [
     section: "Home",
     label: "Meet the Team — Paragraph 1",
     defaultValue:
-      "Euralia founded Shisanya Global Solutions Limited to help turn promising ideas into working, well-run businesses. From Nairobi, she leads a practical team serving Kenyan, East African, diaspora and international clients.",
+      "Euralia founded Shisanya Global Solutions Limited to help turn promising ideas into working, well-run businesses. From Nairobi, she leads a practical team serving East African, Pan-African, African diaspora, Caribbean and global clients.",
   },
   {
     key: "home.team.bio2",
