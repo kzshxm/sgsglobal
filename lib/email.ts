@@ -1,18 +1,51 @@
 import "server-only";
+import nodemailer from "nodemailer";
 import { getAuthorizedAdminEmails } from "./admin-emails";
 import { buildConsultationIcs, buildGoogleCalendarUrl } from "./calendar";
 
 const SITE_URL = "https://sgsglobal.vercel.app";
 
+export type EmailProvider = "smtp" | "resend" | "none";
+
+export interface EmailDeliveryStatus {
+  configured: boolean;
+  provider: EmailProvider;
+  from: string;
+  recipients: string[];
+}
+
+export interface EmailSendResult {
+  ok: boolean;
+  provider: EmailProvider;
+  error?: string;
+}
+
+function getSmtpConfig() {
+  const user = process.env.SMTP_USER?.trim() || "";
+  const pass = (process.env.SMTP_PASS?.trim() || "").replace(/\s+/g, "");
+  if (!user || !pass) return null;
+  const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
+  const port = Number(process.env.SMTP_PORT || 465);
+  const secure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465;
+  return { host, port, secure, user, pass };
+}
+
+export function getActiveEmailProvider(): EmailProvider {
+  if (getSmtpConfig()) return "smtp";
+  if (process.env.RESEND_API_KEY?.trim()) return "resend";
+  return "none";
+}
+
 export function isEmailConfigured(): boolean {
-  return Boolean(process.env.RESEND_API_KEY?.trim());
+  return getActiveEmailProvider() !== "none";
 }
 
 function getFromAddress(): string {
-  return (
-    process.env.EMAIL_FROM?.trim() ||
-    "Shisanya Global Solutions <onboarding@resend.dev>"
-  );
+  const explicit = process.env.EMAIL_FROM?.trim();
+  if (explicit) return explicit;
+  const smtp = getSmtpConfig();
+  if (smtp) return `Shisanya Global Solutions <${smtp.user}>`;
+  return "Shisanya Global Solutions <onboarding@resend.dev>";
 }
 
 function extractEmailAddress(fromHeader: string): string {
@@ -20,13 +53,23 @@ function extractEmailAddress(fromHeader: string): string {
   return (match ? match[1] : fromHeader).trim();
 }
 
-function getNotificationRecipients(): string[] {
+export function getNotificationRecipients(): string[] {
   const explicit = (process.env.NOTIFICATION_EMAIL?.trim() || "")
     .split(",")
     .map((entry) => entry.trim())
     .filter((entry) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entry));
   if (explicit.length > 0) return explicit;
   return getAuthorizedAdminEmails().filter((entry) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entry));
+}
+
+export function getEmailDeliveryStatus(): EmailDeliveryStatus {
+  const provider = getActiveEmailProvider();
+  return {
+    configured: provider !== "none",
+    provider,
+    from: getFromAddress(),
+    recipients: getNotificationRecipients(),
+  };
 }
 
 function escapeHtml(value: string): string {
@@ -114,16 +157,61 @@ function renderBrandedEmail(opts: {
 </html>`;
 }
 
-async function sendResendEmail(payload: {
+interface OutgoingEmailPayload {
   to: string[];
   replyTo?: string;
   subject: string;
   html: string;
   text: string;
-  attachments?: { filename: string; content: string; content_type?: string }[];
-}): Promise<boolean> {
+  ics?: { filename: string; content: string };
+}
+
+async function sendViaSmtp(payload: OutgoingEmailPayload): Promise<EmailSendResult> {
+  const smtp = getSmtpConfig();
+  if (!smtp) return { ok: false, provider: "none", error: "SMTP not configured" };
+
+  try {
+    const transporter = nodemailer.createTransport({
+      host: smtp.host,
+      port: smtp.port,
+      secure: smtp.secure,
+      auth: {
+        user: smtp.user,
+        pass: smtp.pass,
+      },
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 10000,
+    });
+
+    await transporter.sendMail({
+      from: getFromAddress(),
+      to: payload.to.join(", "),
+      ...(payload.replyTo ? { replyTo: payload.replyTo } : {}),
+      subject: payload.subject,
+      text: payload.text,
+      html: payload.html,
+      ...(payload.ics
+        ? {
+            icalEvent: {
+              filename: payload.ics.filename,
+              method: "REQUEST",
+              content: payload.ics.content,
+            },
+          }
+        : {}),
+    });
+    return { ok: true, provider: "smtp" };
+  } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error);
+    console.error("SMTP email delivery failed:", msg);
+    return { ok: false, provider: "smtp", error: msg };
+  }
+}
+
+async function sendViaResend(payload: OutgoingEmailPayload): Promise<EmailSendResult> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey || payload.to.length === 0) return false;
+  if (!apiKey) return { ok: false, provider: "none", error: "Resend not configured" };
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
@@ -141,22 +229,47 @@ async function sendResendEmail(payload: {
         subject: payload.subject,
         html: payload.html,
         text: payload.text,
-        ...(payload.attachments?.length ? { attachments: payload.attachments } : {}),
+        ...(payload.ics
+          ? {
+              attachments: [
+                {
+                  filename: payload.ics.filename,
+                  content: Buffer.from(payload.ics.content, "utf-8").toString("base64"),
+                  content_type: "text/calendar; charset=utf-8; method=REQUEST",
+                },
+              ],
+            }
+          : {}),
       }),
       signal: controller.signal,
     });
     if (!response.ok) {
       const errText = await response.text().catch(() => "");
       console.error("Resend email delivery failed:", response.status, errText.slice(0, 300));
-      return false;
+      return { ok: false, provider: "resend", error: `HTTP ${response.status}: ${errText.slice(0, 220)}` };
     }
-    return true;
+    return { ok: true, provider: "resend" };
   } catch (error) {
-    console.error("Resend email error:", error instanceof Error ? error.message : error);
-    return false;
+    const msg = error instanceof Error ? error.message : String(error);
+    console.error("Resend email error:", msg);
+    return { ok: false, provider: "resend", error: msg };
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function sendTransactionalEmail(payload: OutgoingEmailPayload): Promise<EmailSendResult> {
+  if (payload.to.length === 0) {
+    return { ok: false, provider: getActiveEmailProvider(), error: "No recipient email provided." };
+  }
+  const provider = getActiveEmailProvider();
+  if (provider === "smtp") return sendViaSmtp(payload);
+  if (provider === "resend") return sendViaResend(payload);
+  return {
+    ok: false,
+    provider: "none",
+    error: "No email provider configured. Set SMTP_USER + SMTP_PASS (Gmail App Password) or RESEND_API_KEY in Vercel.",
+  };
 }
 
 export async function sendAppointmentEmails(booking: {
@@ -183,10 +296,9 @@ export async function sendAppointmentEmails(booking: {
     organizerEmail,
     statusLabel: "REQUESTED",
   });
-  const icsAttachment = {
+  const ics = {
     filename: `sgs-consultation-${booking.preferredDate}.ics`,
-    content: Buffer.from(icsContent, "utf-8").toString("base64"),
-    content_type: "text/calendar; charset=utf-8; method=REQUEST",
+    content: icsContent,
   };
   const googleCalUrl = buildGoogleCalendarUrl(booking);
 
@@ -209,8 +321,8 @@ export async function sendAppointmentEmails(booking: {
   const recipients = getNotificationRecipients();
   const replyToAdmin = recipients[0];
 
-  const [clientSent, adminSent] = await Promise.all([
-    sendResendEmail({
+  const [clientRes, adminRes] = await Promise.all([
+    sendTransactionalEmail({
       to: [booking.email],
       ...(replyToAdmin ? { replyTo: replyToAdmin } : {}),
       subject: `SGS Consultation Request Received — ${booking.preferredDate} at ${booking.preferredSlot}`,
@@ -235,10 +347,10 @@ export async function sendAppointmentEmails(booking: {
         `Add to Google Calendar: ${googleCalUrl}`,
         "A .ics calendar invite is attached to this email. Our team will confirm within 1 business day.",
       ].join("\n"),
-      attachments: [icsAttachment],
+      ics,
     }),
     recipients.length > 0
-      ? sendResendEmail({
+      ? sendTransactionalEmail({
           to: recipients,
           replyTo: booking.email,
           subject: `New Consultation Booking: ${booking.name} (${booking.division} · ${booking.preferredDate})`,
@@ -266,12 +378,12 @@ export async function sendAppointmentEmails(booking: {
           ]
             .filter(Boolean)
             .join("\n"),
-          attachments: [icsAttachment],
+          ics,
         })
-      : Promise.resolve(false),
+      : Promise.resolve({ ok: false, provider: getActiveEmailProvider() }),
   ]);
 
-  return { configured, clientSent, adminSent };
+  return { configured, clientSent: clientRes.ok, adminSent: adminRes.ok };
 }
 
 export async function sendAppointmentConfirmedEmail(booking: {
@@ -292,43 +404,62 @@ export async function sendAppointmentConfirmedEmail(booking: {
     organizerEmail,
     statusLabel: "CONFIRMED",
   });
+  const ics = {
+    filename: `sgs-consultation-confirmed-${booking.preferredDate}.ics`,
+    content: icsContent,
+  };
   const googleCalUrl = buildGoogleCalendarUrl(booking);
   const recipients = getNotificationRecipients();
+  const rows = [
+    { label: "SGS Division", value: booking.division },
+    { label: "Session Type", value: booking.consultationType },
+    { label: "Confirmed Slot", value: `${booking.preferredDate} · ${booking.preferredSlot} (UTC+3)` },
+    { label: "Format", value: booking.format },
+  ];
 
-  return sendResendEmail({
-    to: [booking.email],
-    ...(recipients[0] ? { replyTo: recipients[0] } : {}),
-    subject: `Confirmed: SGS Consultation — ${booking.preferredDate} at ${booking.preferredSlot}`,
-    html: renderBrandedEmail({
-      eyebrow: "Booking Confirmed · Shisanya Global Solutions",
-      heading: "Your SGS consultation is confirmed.",
-      intro: `Hello ${booking.name}, your consultation with Shisanya Global Solutions Limited has been confirmed. Your confirmed calendar invite is attached below.`,
-      rows: [
-        { label: "SGS Division", value: booking.division },
-        { label: "Session Type", value: booking.consultationType },
-        { label: "Confirmed Slot", value: `${booking.preferredDate} · ${booking.preferredSlot} (UTC+3)` },
-        { label: "Format", value: booking.format },
-      ],
-      primaryCta: { label: "Add to Google Calendar", href: googleCalUrl },
+  const [clientRes] = await Promise.all([
+    sendTransactionalEmail({
+      to: [booking.email],
+      ...(recipients[0] ? { replyTo: recipients[0] } : {}),
+      subject: `Confirmed: SGS Consultation — ${booking.preferredDate} at ${booking.preferredSlot}`,
+      html: renderBrandedEmail({
+        eyebrow: "Booking Confirmed · Shisanya Global Solutions",
+        heading: "Your SGS consultation is confirmed.",
+        intro: `Hello ${booking.name}, your consultation with Shisanya Global Solutions Limited has been confirmed. Your confirmed calendar invite is attached below.`,
+        rows,
+        primaryCta: { label: "Add to Google Calendar", href: googleCalUrl },
+      }),
+      text: [
+        `Hello ${booking.name},`,
+        "",
+        "Your consultation with Shisanya Global Solutions Limited is confirmed:",
+        `Division: ${booking.division}`,
+        `Session: ${booking.consultationType}`,
+        `Confirmed slot: ${booking.preferredDate} at ${booking.preferredSlot} (EAT)`,
+        `Format: ${booking.format}`,
+        `Add to Google Calendar: ${googleCalUrl}`,
+      ].join("\n"),
+      ics,
     }),
-    text: [
-      `Hello ${booking.name},`,
-      "",
-      "Your consultation with Shisanya Global Solutions Limited is confirmed:",
-      `Division: ${booking.division}`,
-      `Session: ${booking.consultationType}`,
-      `Confirmed slot: ${booking.preferredDate} at ${booking.preferredSlot} (EAT)`,
-      `Format: ${booking.format}`,
-      `Add to Google Calendar: ${googleCalUrl}`,
-    ].join("\n"),
-    attachments: [
-      {
-        filename: `sgs-consultation-confirmed-${booking.preferredDate}.ics`,
-        content: Buffer.from(icsContent, "utf-8").toString("base64"),
-        content_type: "text/calendar; charset=utf-8; method=REQUEST",
-      },
-    ],
-  });
+    recipients.length > 0
+      ? sendTransactionalEmail({
+          to: recipients,
+          replyTo: booking.email,
+          subject: `Confirmed Consultation Copy: ${booking.name} (${booking.preferredDate} · ${booking.preferredSlot})`,
+          html: renderBrandedEmail({
+            eyebrow: "Booking Confirmed · SGS Calendar Copy",
+            heading: `Consultation confirmed with ${booking.name}`,
+            intro: `You marked this consultation as confirmed in SGS Admin. Both ${booking.email} and your SGS inbox have received the confirmed calendar invite.`,
+            rows: [{ label: "Client", value: `${booking.name} (${booking.email})` }, ...rows],
+            primaryCta: { label: "Add to Google Calendar", href: googleCalUrl },
+          }),
+          text: `Confirmed consultation with ${booking.name} (${booking.email}) on ${booking.preferredDate} at ${booking.preferredSlot} (${booking.division}).`,
+          ics,
+        })
+      : Promise.resolve({ ok: false, provider: getActiveEmailProvider() }),
+  ]);
+
+  return clientRes.ok;
 }
 
 export async function sendEnquiryEmails(enquiry: {
@@ -350,8 +481,8 @@ export async function sendEnquiryEmails(enquiry: {
     { label: "Message", value: enquiry.message },
   ];
 
-  const [clientSent, adminSent] = await Promise.all([
-    sendResendEmail({
+  const [clientRes, adminRes] = await Promise.all([
+    sendTransactionalEmail({
       to: [enquiry.email],
       ...(recipients[0] ? { replyTo: recipients[0] } : {}),
       subject: "We received your enquiry — Shisanya Global Solutions Limited",
@@ -368,7 +499,7 @@ export async function sendEnquiryEmails(enquiry: {
       text: `Hello ${enquiry.name},\n\nWe have received your enquiry regarding ${enquiry.focus}. Our Nairobi team will follow up directly.\n\nBook a consultation anytime: ${SITE_URL}/book`,
     }),
     recipients.length > 0
-      ? sendResendEmail({
+      ? sendTransactionalEmail({
           to: recipients,
           replyTo: enquiry.email,
           subject: `New Website Enquiry: ${enquiry.name} (${enquiry.focus})`,
@@ -381,10 +512,10 @@ export async function sendEnquiryEmails(enquiry: {
           }),
           text: `New enquiry from ${enquiry.name} (${enquiry.email})\nOrganisation: ${enquiry.organisation || "Not provided"}\nFocus: ${enquiry.focus}\n\n${enquiry.message}\n\nAdmin: ${SITE_URL}/admin?tab=crm`,
         })
-      : Promise.resolve(false),
+      : Promise.resolve({ ok: false, provider: getActiveEmailProvider() }),
   ]);
 
-  return { configured, clientSent, adminSent };
+  return { configured, clientSent: clientRes.ok, adminSent: adminRes.ok };
 }
 
 export async function sendMarketplaceRequestEmails(req: {
@@ -408,8 +539,8 @@ export async function sendMarketplaceRequestEmails(req: {
     ...(req.notes ? [{ label: "Notes", value: req.notes }] : []),
   ];
 
-  const [clientSent, adminSent] = await Promise.all([
-    sendResendEmail({
+  const [clientRes, adminRes] = await Promise.all([
+    sendTransactionalEmail({
       to: [req.email],
       ...(recipients[0] ? { replyTo: recipients[0] } : {}),
       subject: `SGS Opportunity Exchange — NDA & Access Request Received (${req.listingTitle})`,
@@ -426,7 +557,7 @@ export async function sendMarketplaceRequestEmails(req: {
       text: `Hello ${req.name},\n\nWe have received your Opportunity Exchange request for ${req.listingTitle}. Our team will follow up with NDA documentation.\n\nBook a briefing: ${SITE_URL}/book?division=04+SGS+Exchange`,
     }),
     recipients.length > 0
-      ? sendResendEmail({
+      ? sendTransactionalEmail({
           to: recipients,
           replyTo: req.email,
           subject: `New Exchange NDA Request: ${req.name} — ${req.listingTitle}`,
@@ -442,8 +573,38 @@ export async function sendMarketplaceRequestEmails(req: {
           }),
           text: `New Opportunity Exchange request from ${req.name} (${req.email}) for ${req.listingTitle} (${req.requestType}).\n\nAdmin: ${SITE_URL}/admin?tab=marketplace`,
         })
-      : Promise.resolve(false),
+      : Promise.resolve({ ok: false, provider: getActiveEmailProvider() }),
   ]);
 
-  return { configured, clientSent, adminSent };
+  return { configured, clientSent: clientRes.ok, adminSent: adminRes.ok };
+}
+
+export async function sendTestNotificationEmail(recipientEmail: string): Promise<EmailSendResult> {
+  const status = getEmailDeliveryStatus();
+  if (!status.configured) {
+    return {
+      ok: false,
+      provider: "none",
+      error:
+        "No email provider configured yet. Set SMTP_USER + SMTP_PASS (Gmail App Password) or RESEND_API_KEY in Vercel Environment Variables and redeploy.",
+    };
+  }
+
+  return sendTransactionalEmail({
+    to: [recipientEmail],
+    subject: "SGS Global Email Delivery Test — Active & Working",
+    html: renderBrandedEmail({
+      eyebrow: "SGS Operations Console · Delivery Verification",
+      heading: "Live email notifications are working.",
+      intro: `This test confirms that Shisanya Global Solutions Limited (${SITE_URL}) is successfully delivering automated emails to both clients and your SGS team inbox.`,
+      rows: [
+        { label: "Active Provider", value: status.provider === "smtp" ? "Gmail / SMTP" : "Resend API" },
+        { label: "Sender Address", value: status.from },
+        { label: "Admin Recipients", value: status.recipients.join(", ") || recipientEmail },
+        { label: "Covered Flows", value: "Consultations (.ics invites), Enquiries & Opportunity Exchange NDA Requests" },
+      ],
+      primaryCta: { label: "Open SGS Operations Console", href: `${SITE_URL}/admin` },
+    }),
+    text: `Live email notifications on ${SITE_URL} are working via ${status.provider}.`,
+  });
 }

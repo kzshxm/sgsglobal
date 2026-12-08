@@ -62,6 +62,7 @@ export function HomePageClient({ cms }: { cms?: Record<string, string> } = {}) {
   const [message, setMessage] = useState("");
   const [selectedConcept, setSelectedConcept] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [emailSent, setEmailSent] = useState(false);
   const [notice, setNotice] = useState("");
   const requestId = useRef("");
   const enquiryHeading = useRef<HTMLHeadingElement>(null);
@@ -121,10 +122,15 @@ export function HomePageClient({ cms }: { cms?: Record<string, string> } = {}) {
           id: requestId.current,
         }),
       });
-      const result = (await response.json()) as { received?: boolean; error?: string };
+      const result = (await response.json()) as {
+        received?: boolean;
+        emailSent?: boolean;
+        error?: string;
+      };
       if (!response.ok || !result.received) {
         throw new Error(result.error || "Your enquiry could not be saved. Please try again.");
       }
+      setEmailSent(Boolean(result.emailSent));
       setStatus("done");
       form.reset();
       setFocus(defaultFocus);
@@ -516,8 +522,9 @@ export function HomePageClient({ cms }: { cms?: Record<string, string> } = {}) {
                 <Icon name="check" />
                 <h3>Enquiry received.</h3>
                 <p>
-                  Your message is with SGS. The team can follow up using the email address you
-                  provided.
+                  {emailSent
+                    ? "Your message is with SGS and a confirmation copy has been sent to your email address."
+                    : "Your message is with SGS. The team can follow up using the email address you provided."}
                 </p>
                 <button
                   className="text-link"

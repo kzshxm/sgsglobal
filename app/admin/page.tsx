@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { and, count, desc, eq, ilike, or, type SQL } from "drizzle-orm";
 import { AppointmentsPanel } from "../../components/admin/appointments-panel";
 import { CmsPanel, type AdminCmsBlock } from "../../components/admin/cms-panel";
+import { EmailTestButton } from "../../components/admin/email-test-button";
 import { EnquiryFilters } from "../../components/admin/enquiry-filters";
 import { EnquiryList } from "../../components/admin/enquiry-list";
 import { MarketplacePanel } from "../../components/admin/marketplace-panel";
@@ -20,8 +21,8 @@ import {
   marketplaceRequests,
   type EnquiryStatus,
 } from "../../lib/db/schema";
+import { getEmailDeliveryStatus } from "../../lib/email";
 import { getAllMarketplaceListingsAdmin } from "../../lib/marketplace-data";
-import { isEmailConfigured } from "../../lib/email";
 import { focusOptions } from "../../lib/services";
 
 export const dynamic = "force-dynamic";
@@ -87,7 +88,7 @@ export default async function AdminPage({
     ]);
 
   const webhookConfigured = Boolean(process.env.CRM_WEBHOOK_URL?.trim());
-  const emailConfigured = isEmailConfigured();
+  const emailStatus = getEmailDeliveryStatus();
 
   let enquiryRows: {
     id: string;
@@ -271,6 +272,32 @@ export default async function AdminPage({
           </Link>
         </div>
 
+        <div className={emailStatus.configured ? "admin-email-banner is-active" : "admin-email-banner"}>
+          <div>
+            <strong>
+              {emailStatus.configured
+                ? `Email notifications active (${emailStatus.provider === "smtp" ? "Gmail / SMTP" : "Resend API"})`
+                : "Email notifications not yet connected"}
+            </strong>
+            <p>
+              {emailStatus.configured ? (
+                <>
+                  Both the visitor and <code>{emailStatus.recipients.join(", ")}</code> receive
+                  automatic emails (plus <code>.ics</code> calendar invites on bookings) for every
+                  submission.
+                </>
+              ) : (
+                <>
+                  Add <code>SMTP_USER=info.sgsconsult@gmail.com</code> + <code>SMTP_PASS</code>{" "}
+                  (Google App Password) — or <code>RESEND_API_KEY</code> — in Vercel Environment
+                  Variables and redeploy to email both clients and your team automatically.
+                </>
+              )}
+            </p>
+          </div>
+          <EmailTestButton emailConfigured={emailStatus.configured} />
+        </div>
+
         <nav className="admin-tabs" aria-label="Admin sections">
           <Link
             href="/admin?tab=crm"
@@ -335,10 +362,8 @@ export default async function AdminPage({
                 <h1>Consultation Bookings</h1>
                 <p className="admin-muted">
                   Manage scheduled discovery calls, Venture Studio reviews and Opportunity Exchange
-                  buyer briefings.{" · "}
-                  {emailConfigured
-                    ? "Automated confirmation emails & .ics calendar invites active (Resend)"
-                    : "Set RESEND_API_KEY in Vercel Environment Variables to auto-send confirmation emails & calendar invites"}
+                  buyer briefings. Marking a booking as Confirmed emails a confirmed calendar invite
+                  to both parties.
                 </p>
               </div>
               <a href="/api/admin/export?type=appointments" className="admin-button admin-button-secondary">
