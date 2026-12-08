@@ -6,6 +6,7 @@ import { CmsPanel, type AdminCmsBlock } from "../../components/admin/cms-panel";
 import { EnquiryFilters } from "../../components/admin/enquiry-filters";
 import { EnquiryList } from "../../components/admin/enquiry-list";
 import { MarketplacePanel } from "../../components/admin/marketplace-panel";
+import { AdminSetupNotice } from "../../components/admin/setup-notice";
 import { SignOutButton } from "../../components/admin/sign-out-button";
 import { getAdminState } from "../../lib/admin-session";
 import { defaultCmsDefinitions } from "../../lib/cms";
@@ -40,6 +41,12 @@ export default async function AdminPage({
   }>;
 }) {
   const state = await getAdminState();
+  if (state.status === "unconfigured") {
+    return <AdminSetupNotice config={state.config} />;
+  }
+  if (state.status === "db-error") {
+    return <AdminSetupNotice config={state.config} dbError={state.message} />;
+  }
   if (state.status === "signed-out") redirect("/admin/sign-in");
   if (state.status === "forbidden") {
     return (
