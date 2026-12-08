@@ -12,7 +12,7 @@ export const corporateIdentity = {
   legalName: "Shisanya Global Solutions Limited",
   shortName: "SGS Global",
   positioning: "Business Advisory, Venture Creation & Enterprise Execution",
-  scope: "Kenya · East Africa · Pan-Africa · Diaspora · Global",
+  scope: "East Africa · Pan-Africa · African Diaspora · Caribbean · Global",
   tagline: "Your Vision. Our Infrastructure. Global Possibilities.",
   overview:
     "Based in Nairobi, Shisanya Global Solutions Limited (SGS) helps founders, investors and companies plan, launch, run and grow viable businesses across Africa and global markets.",

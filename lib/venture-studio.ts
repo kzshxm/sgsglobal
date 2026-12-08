@@ -221,7 +221,7 @@ export const intelligenceLenses = [
   },
   {
     title: "Regional Intelligence",
-    description: "Country-specific commercial gaps across Kenya, East Africa, Pan-Africa and diaspora corridors.",
+    description: "Country-specific commercial gaps across East Africa, Pan-Africa, the African diaspora, the Caribbean and global corridors.",
   },
   {
     title: "Consumer Intelligence",

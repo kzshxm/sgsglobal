@@ -473,7 +473,7 @@ export function HomePageClient({ cms }: { cms?: Record<string, string> } = {}) {
             </div>
             <p>
               {cms?.["home.team.bio1"] ||
-                "Euralia founded Shisanya Global Solutions Limited to help turn promising ideas into working, well-run businesses. From Nairobi, she leads a practical team serving Kenyan, East African, diaspora and international clients."}
+                "Euralia founded Shisanya Global Solutions Limited to help turn promising ideas into working, well-run businesses. From Nairobi, she leads a practical team serving East African, Pan-African, African diaspora, Caribbean and global clients."}
             </p>
             <p>
               {cms?.["home.team.bio2"] ||
@@ -501,7 +501,7 @@ export function HomePageClient({ cms }: { cms?: Record<string, string> } = {}) {
               follow up directly.
             </p>
             <div className="enquiry-location">
-              <Icon name="pin" /> Nairobi, Kenya · Serving Africa &amp; Global Markets
+              <Icon name="pin" /> Nairobi, Kenya · East Africa, Pan-Africa, African Diaspora, Caribbean &amp; Global
             </div>
             <div className="enquiry-book-link">
               <Link href="/book" className="text-link text-link-gold">

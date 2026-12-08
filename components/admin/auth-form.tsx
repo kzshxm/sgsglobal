@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { authClient } from "../../lib/auth-client";
 
 type Mode = "sign-in" | "sign-up";
@@ -17,26 +17,37 @@ export function AdminAuthForm() {
     setError("");
     setPending(true);
     const form = new FormData(event.currentTarget);
-    const email = String(form.get("email") ?? "").trim();
+    const email = String(form.get("email") ?? "").trim().toLowerCase();
     const password = String(form.get("password") ?? "");
     const name = String(form.get("name") ?? "").trim() || email;
 
-    const result =
-      mode === "sign-in"
-        ? await authClient.signIn.email({ email, password })
-        : await authClient.signUp.email({ email, password, name });
-
-    setPending(false);
-    if (result.error) {
-      setError(
+    try {
+      const result =
         mode === "sign-in"
-          ? "Those details didn't work. Check your email and password."
-          : "This account can't be created. Use an authorised email and a password of at least 8 characters.",
-      );
-      return;
+          ? await authClient.signIn.email({ email, password })
+          : await authClient.signUp.email({ email, password, name });
+
+      setPending(false);
+      if (result.error) {
+        const msg = result.error.message || "";
+        const code = result.error.code || "";
+        if (mode === "sign-up" && (/already exists/i.test(msg) || /USER_ALREADY_EXISTS/i.test(code))) {
+          setError("An admin account with this email already exists. Click 'Already have an account? Sign in' below.");
+        } else if (mode === "sign-up" && msg) {
+          setError(msg);
+        } else if (mode === "sign-in") {
+          setError("Those details didn't work. Check your email and password, or create your admin account below if this is your first time.");
+        } else {
+          setError("This account can't be created. Use an authorised email and a password of at least 8 characters.");
+        }
+        return;
+      }
+      router.push("/admin");
+      router.refresh();
+    } catch {
+      setPending(false);
+      setError("Could not reach the sign-in service. Please try again in a moment.");
     }
-    router.push("/admin");
-    router.refresh();
   }
 
   return (

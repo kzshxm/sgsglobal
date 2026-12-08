@@ -1,4 +1,5 @@
 import "server-only";
+import { getAuthorizedAdminEmails } from "./admin-emails";
 import { buildConsultationIcs, buildGoogleCalendarUrl } from "./calendar";
 
 const SITE_URL = "https://sgsglobal.vercel.app";
@@ -20,11 +21,12 @@ function extractEmailAddress(fromHeader: string): string {
 }
 
 function getNotificationRecipients(): string[] {
-  const raw = process.env.NOTIFICATION_EMAIL?.trim() || process.env.ADMIN_EMAILS?.trim() || "";
-  return raw
+  const explicit = (process.env.NOTIFICATION_EMAIL?.trim() || "")
     .split(",")
     .map((entry) => entry.trim())
     .filter((entry) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entry));
+  if (explicit.length > 0) return explicit;
+  return getAuthorizedAdminEmails().filter((entry) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entry));
 }
 
 function escapeHtml(value: string): string {

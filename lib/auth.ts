@@ -2,8 +2,10 @@ import "server-only";
 import { betterAuth } from "better-auth";
 import { APIError } from "better-auth/api";
 import { getMigrations } from "better-auth/db/migration";
-import { isAdminEmail } from "./admin-emails";
+import { getAuthorizedAdminEmails, isAdminEmail } from "./admin-emails";
 import { pool } from "./db";
+
+const PRODUCTION_SITE_URL = "https://sgsglobal.vercel.app";
 
 export interface AuthConfigStatus {
   configured: boolean;
@@ -16,7 +18,7 @@ export interface AuthConfigStatus {
 export function getAuthConfigStatus(): AuthConfigStatus {
   const hasDatabase = Boolean(process.env.DATABASE_URL?.trim());
   const hasSecret = Boolean(process.env.BETTER_AUTH_SECRET?.trim());
-  const hasAdminEmails = Boolean(process.env.ADMIN_EMAILS?.trim());
+  const hasAdminEmails = getAuthorizedAdminEmails().length > 0;
   const missing: string[] = [];
   if (!hasDatabase) missing.push("DATABASE_URL");
   if (!hasSecret) missing.push("BETTER_AUTH_SECRET");
@@ -40,7 +42,9 @@ function createAuthInstance() {
         ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
         : process.env.VERCEL_URL
           ? `https://${process.env.VERCEL_URL}`
-          : process.env.V0_RUNTIME_URL),
+          : process.env.NODE_ENV === "production"
+            ? PRODUCTION_SITE_URL
+            : process.env.V0_RUNTIME_URL),
     emailAndPassword: {
       enabled: true,
       autoSignIn: true,
@@ -48,12 +52,17 @@ function createAuthInstance() {
     databaseHooks: {
       user: {
         create: {
-          // Only addresses listed in ADMIN_EMAILS may register; this site has no public accounts.
+          // Only addresses in the SGS admin allowlist may register; this site has no public accounts.
           before: async (user) => {
             if (!isAdminEmail(user.email)) {
-              throw new APIError("FORBIDDEN", { message: "This account can't be created." });
+              throw new APIError("FORBIDDEN", { message: "This email is not authorised for admin access." });
             }
-            return { data: user };
+            return {
+              data: {
+                ...user,
+                email: user.email.trim().toLowerCase(),
+              },
+            };
           },
         },
       },
@@ -70,6 +79,8 @@ function createAuthInstance() {
         : []),
       ...(process.env.NODE_ENV === "production"
         ? [
+            PRODUCTION_SITE_URL,
+            ...(process.env.BETTER_AUTH_URL ? [process.env.BETTER_AUTH_URL] : []),
             ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
             ...(process.env.VERCEL_PROJECT_PRODUCTION_URL
               ? [`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`]

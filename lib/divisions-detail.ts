@@ -359,15 +359,15 @@ export const divisionDetails: Record<DivisionDetail["slug"], DivisionDetail> = {
     headline: "SGS Global Network.",
     headlineAccent: "Connecting African enterprise with global opportunity.",
     intro:
-      "Cross-border commercial partnerships, diaspora business establishment, regional market expansion and curated institutional introductions linking Kenya and Pan-Africa with international markets.",
+      "Cross-border commercial partnerships, African diaspora and Caribbean business establishment, regional market expansion and curated institutional introductions linking East Africa and Pan-Africa with global markets.",
     cmsKey: "division.global-network.intro",
     seoTitle: "SGS Global Network · Cross-Border Partnerships & Diaspora Commerce | SGS Global",
     seoDescription:
-      "Cross-border partnerships, diaspora enterprise setup, regional East & Pan-African expansion and international business corridors with SGS Global.",
+      "Cross-border partnerships, diaspora enterprise setup, and commercial expansion across East Africa, Pan-Africa, the African Diaspora, the Caribbean and global corridors with SGS Global.",
     focusOption: "Growth",
     metrics: [
-      { label: "Geographic scope", value: "Kenya · East Africa · Pan-Africa · Global" },
-      { label: "Core focus", value: "Diaspora & cross-border commerce" },
+      { label: "Geographic scope", value: "East Africa · Pan-Africa · African Diaspora · Caribbean · Global" },
+      { label: "Core focus", value: "Diaspora, Caribbean & cross-border commerce" },
       { label: "Support model", value: "Local grounding + remote transparency" },
       { label: "Ecosystem handoff", value: "Advisory, Operations & Exchange access" },
     ],
