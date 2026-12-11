@@ -18,6 +18,7 @@ const GLASS_CARD_SELECTOR = [
   ".lens-card",
   ".glass-summary",
   ".viability-panel",
+  ".web-pricing-card",
 ].join(", ");
 
 const TILT_CARD_SELECTOR = ".company-glass, .founder-portrait-glass";
@@ -37,6 +38,7 @@ const REVEAL_SELECTOR = [
   ".regulatory-card",
   ".viability-panel",
   ".section-cta-bar",
+  ".web-pricing-card",
 ].join(", ");
 
 export function GlassInteractive() {
