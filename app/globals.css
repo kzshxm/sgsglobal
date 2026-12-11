@@ -453,10 +453,10 @@ section[id]{scroll-margin-top:96px}
 .lifecycle-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--brass)}
 
 /* Pointer-tracked specular Liquid Glass caustic highlight */
-.division-card,.purpose-card,.step-grid article,.pathway-card,.blueprint-card,.model-card,.concept-card,.access-card,.maturity-card,.regulatory-card,.institution-card,.lens-card,.glass-summary,.viability-panel{position:relative;overflow:hidden;--gx:50%;--gy:0%}
-.division-card:before,.purpose-card:before,.step-grid article:before,.pathway-card:before,.blueprint-card:before,.model-card:before,.concept-card:before,.access-card:before,.maturity-card:before,.regulatory-card:before,.institution-card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(320px circle at var(--gx) var(--gy),rgba(255,252,240,.65),rgba(227,199,140,.14) 42%,transparent 72%);transition:opacity .32s ease}
+.division-card,.purpose-card,.step-grid article,.pathway-card,.blueprint-card,.model-card,.concept-card,.access-card,.maturity-card,.regulatory-card,.institution-card,.lens-card,.glass-summary,.viability-panel,.web-pricing-card{position:relative;overflow:hidden;--gx:50%;--gy:0%}
+.division-card:before,.purpose-card:before,.step-grid article:before,.pathway-card:before,.blueprint-card:before,.model-card:before,.concept-card:before,.access-card:before,.maturity-card:before,.regulatory-card:before,.institution-card:before,.web-pricing-card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(320px circle at var(--gx) var(--gy),rgba(255,252,240,.65),rgba(227,199,140,.14) 42%,transparent 72%);transition:opacity .32s ease}
 .lens-card:before,.glass-summary:before,.viability-panel:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(300px circle at var(--gx) var(--gy),rgba(242,217,158,.18),rgba(192,232,246,.08) 45%,transparent 72%);transition:opacity .32s ease}
-@media(hover:hover){.division-card:hover:before,.purpose-card:hover:before,.step-grid article:hover:before,.pathway-card:hover:before,.blueprint-card:hover:before,.model-card:hover:before,.concept-card:hover:before,.access-card:hover:before,.maturity-card:hover:before,.regulatory-card:hover:before,.institution-card:hover:before,.lens-card:hover:before,.glass-summary:hover:before,.viability-panel:hover:before{opacity:1}}
+@media(hover:hover){.division-card:hover:before,.purpose-card:hover:before,.step-grid article:hover:before,.pathway-card:hover:before,.blueprint-card:hover:before,.model-card:hover:before,.concept-card:hover:before,.access-card:hover:before,.maturity-card:hover:before,.regulatory-card:hover:before,.institution-card:hover:before,.lens-card:hover:before,.glass-summary:hover:before,.viability-panel:hover:before,.web-pricing-card:hover:before{opacity:1}}
 
 /* Ambient orbital breathing */
 .orbits i:first-child{animation:orbit-float-a 24s ease-in-out infinite alternate}
@@ -548,14 +548,53 @@ section[id]{scroll-margin-top:96px}
 .legal-card strong{color:var(--ink);font-weight:700}
 .legal-card code{font-size:.88em;padding:2px 6px;border-radius:6px;background:rgba(16,38,60,.08);color:var(--ink)}
 
+/* SGS Digital — Website Development Pricing (Corporate Navy & Platinum Liquid Glass) */
+.pricing-band{position:relative;isolation:isolate;background:radial-gradient(ellipse 56% 48% at 88% 12%,rgba(16,38,60,.08),transparent 62%),radial-gradient(ellipse 52% 52% at 10% 86%,rgba(182,196,208,.22),transparent 64%),linear-gradient(180deg,#f1f4f6 0%,#edf1f4 52%,#f4f5f6 100%);border-top:1px solid rgba(16,38,60,.08);border-bottom:1px solid rgba(16,38,60,.08)}
+.web-pricing-grid{margin-top:42px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.web-pricing-card{display:flex;flex-direction:column;padding:26px 24px 24px;border-radius:24px;border:1px solid rgba(255,255,255,.92);background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(244,247,250,.76));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.96),0 14px 34px rgba(11,32,52,.07),0 2px 6px rgba(11,32,52,.04);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);transition:transform .24s cubic-bezier(.22,1,.36,1),border-color .22s ease,box-shadow .24s ease,background .22s ease}
+.web-pricing-card:hover{transform:translateY(-3px);border-color:rgba(16,38,60,.26);background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(246,249,251,.88));box-shadow:inset 0 1.5px 0 #fff,0 20px 44px rgba(11,32,52,.12)}
+.web-pricing-card.is-featured{border-color:rgba(16,38,60,.34);background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(241,246,249,.86) 58%,rgba(249,245,235,.82));box-shadow:inset 0 2px 0 #fff,0 18px 42px rgba(11,32,52,.11)}
+.web-pricing-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.web-pricing-badge{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:5px 11px;border-radius:999px;background:var(--ink);color:#f4e3be;border:1px solid rgba(227,199,140,.4)}
+.web-pricing-currency{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:4px 10px;border-radius:999px;background:rgba(16,38,60,.07);color:var(--body);border:1px solid rgba(16,38,60,.11)}
+.web-pricing-card h3{font-family:var(--serif);font-weight:700;font-size:1.42rem;line-height:1.18;letter-spacing:-.025em;color:var(--ink);margin:0 0 6px}
+.web-pricing-audience{font-size:.86rem;font-weight:600;color:var(--brass);line-height:1.4;margin:0 0 18px}
+.web-pricing-figure{padding:16px 0;margin-bottom:16px;border-top:1px solid rgba(16,38,60,.1);border-bottom:1px solid rgba(16,38,60,.1);display:grid;gap:4px}
+.web-pricing-kes{font-family:var(--sans);font-weight:700;font-size:clamp(1.22rem,1.45vw,1.42rem);line-height:1.2;letter-spacing:-.025em;color:var(--ink);font-variant-numeric:tabular-nums}
+.web-pricing-usd{font-size:.86rem;font-weight:500;color:var(--body);font-variant-numeric:tabular-nums}
+.web-pricing-summary{font-size:.92rem;line-height:1.58;color:var(--body);margin:0 0 16px}
+.web-pricing-list{list-style:none;margin:0;padding:0;display:grid;gap:9px;flex:1}
+.web-pricing-list li{display:flex;align-items:flex-start;gap:9px;font-size:.88rem;line-height:1.48;color:var(--ink)}
+.web-pricing-list svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--brass)}
+.web-pricing-card-foot{margin-top:20px;padding-top:14px;border-top:1px solid rgba(16,38,60,.1)}
+
+.pricing-cta-panel{margin-top:30px;padding:clamp(26px,3.6vw,40px);border-radius:26px;border:1px solid rgba(214,228,238,.32);background:#0e2437;color:#f4f7f9;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),0 22px 48px rgba(7,21,34,.22);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(22px,4vw,44px);align-items:center}
+.pricing-cta-copy .eyebrow{margin-bottom:10px}
+.pricing-cta-copy h3{font-family:var(--serif);font-weight:700;font-size:clamp(1.75rem,2.6vw,2.45rem);line-height:1.12;letter-spacing:-.03em;color:#fff;margin:0 0 12px}
+.pricing-cta-copy p:not(.eyebrow):not(.pricing-cta-meta){color:#d7e3eb;font-size:1.02rem;line-height:1.65;max-width:56ch;margin:0 0 14px}
+.pricing-cta-meta{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:#e7eff5;padding:7px 14px;border-radius:999px;border:1px solid rgba(214,228,238,.28);background:rgba(255,255,255,.07);margin:0}
+.pricing-cta-meta svg{width:17px;height:17px;color:var(--gold);flex:none}
+.pricing-cta-actions{display:flex;flex-direction:column;align-items:flex-start;gap:14px;justify-self:end}
+.pricing-cta-actions .btn{white-space:nowrap}
+
+.pricing-disclaimer{margin-top:22px;padding:18px 22px;border-radius:18px;border:1px solid rgba(16,38,60,.13);background:rgba(255,255,255,.78);display:flex;align-items:flex-start;gap:13px;color:var(--body);font-size:.88rem;line-height:1.6}
+.pricing-disclaimer svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--ink)}
+.pricing-disclaimer strong{display:block;font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.pricing-disclaimer p{margin:0}
+.pricing-disclaimer p strong{display:inline;margin:0}
+
 @keyframes sheet-in{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 @media(min-width:1650px){.hero{padding-top:145px}.portrait-glass{width:425px}.company-glass{width:480px}}
+@media(max-width:1220px){
+ .web-pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:1100px){
  .mast-inner{min-height:60px}.primary{gap:4px}.primary a{font-size:.86rem;padding:9px 9px}.primary .nav-contact{padding:10px 15px}
  .division-grid,.pathway-grid,.model-grid,.concept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .chain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .access-grid,.maturity-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .intel-layout,.ip-split,.sub-hero-grid,.booking-layout,.sample-blueprint-showcase{grid-template-columns:1fr}
+ .intel-layout,.ip-split,.sub-hero-grid,.booking-layout,.sample-blueprint-showcase,.pricing-cta-panel{grid-template-columns:1fr}
+ .pricing-cta-actions{justify-self:start}
  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:1000px){
@@ -576,11 +615,11 @@ section[id]{scroll-margin-top:96px}
  .orbits i{width:110%;left:-5%}.orbits i:nth-child(2){width:90%;left:7%}.orbits i:nth-child(3){width:108%;left:-3%}
  .cap-strip{margin-top:25px;grid-template-columns:1fr 1fr;align-items:stretch;padding:5px 8px;border-radius:22px}.cap-strip a{min-height:52px;font-size:.85rem;line-height:1.25;justify-content:flex-start;padding:8px 8px 8px 12px;gap:9px;border:0;border-radius:0}.cap-strip a:nth-child(odd){border-right:1px solid #d3e3eb33}.cap-strip a:nth-child(-n+2){border-bottom:1px solid #d3e3eb33}.dock-icon{width:26px;height:26px;flex-shrink:0}.dock-icon svg{width:20px;height:20px}
  .sub-hero{padding:96px 0 40px}.sub-hero h1{font-size:clamp(2.25rem,8vw,3.15rem)}.sub-hero h1 em{font-size:clamp(1.2rem,4.6vw,1.6rem)}
- .section{padding-block:55px}.service-layout,.enquiry-layout,.founder-layout,.approach-lead,.ecosystem-head,.section-head-split,.purpose-grid,.division-grid,.pathway-grid,.blueprint-grid,.model-grid,.chain-grid,.lens-grid,.capital-layout,.concept-grid,.access-grid,.maturity-grid,.modal-metrics,.footer-grid{grid-template-columns:1fr;gap:18px}
+ .section{padding-block:55px}.service-layout,.enquiry-layout,.founder-layout,.approach-lead,.ecosystem-head,.section-head-split,.purpose-grid,.division-grid,.pathway-grid,.blueprint-grid,.model-grid,.chain-grid,.lens-grid,.capital-layout,.concept-grid,.access-grid,.maturity-grid,.modal-metrics,.footer-grid,.web-pricing-grid{grid-template-columns:1fr;gap:18px}
  .date-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.time-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .section-intro>p:last-child{margin-top:15px}.service h3 button{font-size:1.12rem;min-height:57px}.service-detail{padding-right:0}.step-grid{grid-template-columns:1fr;gap:12px;margin-top:24px}.step-grid h3{font-size:1.22rem}.step-grid article{padding:20px}.step-rule{margin-bottom:14px}
  .founder-copy{grid-row:1}.field-pair{grid-template-columns:1fr;gap:18px}.enquiry-location{margin-top:16px}.finder-choices button{font-size:.97rem}
- .pipeline-strip svg{display:none}.section-cta-bar{padding:22px}
+ .pipeline-strip svg{display:none}.section-cta-bar{padding:22px}.pricing-cta-actions .btn{white-space:normal}
 }
 @media(max-width:480px){
  .hero-title-main{font-size:clamp(.80rem,3.5vw,1.04rem);letter-spacing:.025em}
@@ -591,8 +630,9 @@ section[id]{scroll-margin-top:96px}
 }
 @media(max-width:380px){.hero-kicker{font-size:.7rem;letter-spacing:.09em}.hero-title-main{font-size:.74rem;letter-spacing:.02em}.hero-title-sub{font-size:.66rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-reveal="pending"]{opacity:1;transform:none}*,*::before,*::after{transition:none!important;animation:none!important}}
-@media(prefers-reduced-transparency:reduce){.mast-inner,.primary.open,.cap-strip,.portrait-glass figcaption,.company-glass,.form-panel,.glass-summary,.viability-panel,.infra-strip{background:#193447;backdrop-filter:none;-webkit-backdrop-filter:none}.purpose-card,.division-card,.service-list,.step-grid article,.pathway-card,.blueprint-card,.model-card,.chain-step,.institution-card,.regulatory-card,.table-wrap,.section-cta-bar,.concept-card,.access-card,.maturity-card,.filter-pill,.founder-location-pill,.finder,.booking-panel,.booking-type-card,.legal-card{background:#f3f6f6;backdrop-filter:none;-webkit-backdrop-filter:none}.finder::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}}
-@media(forced-colors:active){.btn,.btn-outline,.cap-strip a,.burger,.finder-choices button,.portrait-glass figcaption,.company-glass,.mast-inner,.filter-pill,.slot-chip,.booking-type-card{border:1px solid ButtonText}.orbits,.mast-progress{display:none}}
+@media(prefers-reduced-transparency:reduce){.mast-inner,.primary.open,.cap-strip,.portrait-glass figcaption,.company-glass,.form-panel,.glass-summary,.viability-panel,.infra-strip,.pricing-cta-panel{background:#193447;backdrop-filter:none;-webkit-backdrop-filter:none}.purpose-card,.division-card,.service-list,.step-grid article,.pathway-card,.blueprint-card,.model-card,.chain-step,.institution-card,.regulatory-card,.table-wrap,.section-cta-bar,.concept-card,.access-card,.maturity-card,.filter-pill,.founder-location-pill,.finder,.booking-panel,.booking-type-card,.legal-card,.web-pricing-card,.pricing-disclaimer{background:#f3f6f6;backdrop-filter:none;-webkit-backdrop-filter:none}.finder::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(forced-colors:active){.btn,.btn-outline,.cap-strip a,.burger,.finder-choices button,.portrait-glass figcaption,.company-glass,.mast-inner,.filter-pill,.slot-chip,.booking-type-card,.web-pricing-card{border:1px solid ButtonText}.orbits,.mast-progress{display:none}}
+
 
 
 

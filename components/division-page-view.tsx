@@ -1,13 +1,18 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { DivisionDetail } from "../lib/divisions-detail";
 import { Icon } from "./icons";
 
 export function DivisionPageView({
   division,
   introOverride,
+  heroSecondaryAction,
+  afterCapabilities,
 }: {
   division: DivisionDetail;
   introOverride?: string;
+  heroSecondaryAction?: { label: string; href: string };
+  afterCapabilities?: ReactNode;
 }) {
   const introCopy = introOverride?.trim() || division.intro;
   const serviceSchema = {
@@ -53,6 +58,11 @@ export function DivisionPageView({
                 <Icon name="compass" />
                 Book a consultation
               </Link>
+              {heroSecondaryAction && (
+                <a className="btn ghost" href={heroSecondaryAction.href}>
+                  {heroSecondaryAction.label}
+                </a>
+              )}
               <Link
                 className="btn ghost"
                 href={`/?focus=${encodeURIComponent(division.focusOption)}&concept=${encodeURIComponent(division.name)}#enquiry`}
@@ -120,6 +130,8 @@ export function DivisionPageView({
           </div>
         </div>
       </section>
+
+      {afterCapabilities}
 
       {/* Who It Serves & Governance */}
       <section className="approach" id="clients" aria-labelledby="clients-heading">
